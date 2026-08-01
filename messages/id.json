@@ -1,0 +1,1161 @@
+{
+  "common": {
+    "language": {
+      "label": "Bahasa"
+    },
+    "theme": {
+      "toggle": "Ganti tema warna"
+    },
+    "menu": {
+      "open": "Buka menu"
+    },
+    "actions": {
+      "setUpGame": "Siapkan permainan",
+      "newGame": "Permainan baru",
+      "readRules": "Baca aturan",
+      "allRules": "Semua aturan",
+      "gameTable": "Meja permainan",
+      "backToTable": "Kembali ke meja",
+      "resumeTable": "Lanjutkan meja",
+      "howToPlay": "Cara bermain",
+      "openTable": "Buka meja permainan",
+      "back": "Kembali",
+      "continue": "Lanjut",
+      "cancel": "Batal",
+      "clear": "Bersihkan",
+      "backHome": "Kembali ke beranda"
+    },
+    "ranks": {
+      "primary": "Utama",
+      "secondary": "Kedua",
+      "tertiary": "Ketiga"
+    },
+    "labels": {
+      "tier": "Tier {tier}",
+      "tierShort": "T{tier}",
+      "safe": "aman",
+      "notFounded": "belum didirikan",
+      "mergemaker": "pemicu merger",
+      "banker": "bankir",
+      "turn": "giliran",
+      "tied": "seri",
+      "hidden": "disembunyikan",
+      "spare": "cadangan",
+      "played": "dimainkan",
+      "tiles": "{count} petak",
+      "stocksLeft": "{count} tersisa",
+      "stockCards": "{count} kartu saham",
+      "inTray": "{count} di baki",
+      "stockCount": "{count} saham"
+    },
+    "time": {
+      "justNow": "baru saja",
+      "minutesAgo": "{count} menit lalu",
+      "hoursAgo": "{count} jam lalu",
+      "daysAgo": "{count} hari lalu"
+    }
+  },
+  "nav": {
+    "brandTagline": "Saxon City",
+    "items": {
+      "home": "Beranda",
+      "newGame": "Permainan baru",
+      "gameTable": "Meja permainan",
+      "merger": "Merger",
+      "end": "Skor akhir",
+      "rules": "Aturan",
+      "infoCard": "Kartu info",
+      "tips": "Tips",
+      "games": "Daftar permainan"
+    }
+  },
+  "footer": {
+    "blurb": "Permainan bursa saham dan peletakan petak untuk 2 sampai 6 pemain, usia 12 tahun ke atas. Buat meja, bagikan kodenya, dan mainkan bersama.",
+    "play": {
+      "title": "Bermain",
+      "setup": "Siapkan permainan",
+      "table": "Meja permainan",
+      "end": "Skor akhir"
+    },
+    "reference": {
+      "title": "Referensi",
+      "rules": "Aturan lengkap",
+      "infoCard": "Kartu info pemegang saham",
+      "twoPlayer": "Permainan dua pemain"
+    },
+    "strategy": {
+      "title": "Strategi",
+      "tips": "Tips bursa saham",
+      "ending": "Mengakhiri permainan"
+    },
+    "legal": "C0096 · Usia 12+ · 2 sampai 6 pemain. Aturan permainan dijalankan di server; meja Anda tersimpan di database."
+  },
+  "home": {
+    "badge": "2 – 6 pemain · Usia 12+ · C0096",
+    "titleBefore": "Berinvestasilah di calon",
+    "titleHighlight": "kota super",
+    "titleAfter": "di era kita.",
+    "lede": "Saxon City sedang ramai dengan perusahaan rintisan di bidang hiburan, mode, komunikasi, energi, properti, kuliner, dan perjalanan. Raih kekayaan dengan mendirikan korporasi, membeli saham yang tepat pada waktu yang tepat, dan melakukan merger sampai Anda punya tumpukan uang terbesar di meja.",
+    "stats": {
+      "tiles": "100 petak bangunan",
+      "corps": "7 korporasi bermain",
+      "money": "Uang awal $6,000"
+    },
+    "preview": {
+      "title": "Saxon City, ronde {round}",
+      "subtitle": "Lima korporasi aktif · Roam sudah aman",
+      "tilesLeft": "{count} petak tersisa",
+      "notFounded": "{corps} belum didirikan",
+      "subtitleLive": "{count} korporasi aktif di meja ini",
+      "empty": "Belum ada meja untuk ditampilkan"
+    },
+    "flow": {
+      "kicker": "Satu giliran, tiga langkah",
+      "heading": "Letakkan, beli, ambil — lalu giliran berpindah ke kiri.",
+      "place": {
+        "title": "Letakkan petak bangunan",
+        "body": "Dirikan korporasi, perbesar salah satunya, picu merger — atau sekadar meletakkan bangunan tanpa efek apa pun."
+      },
+      "buy": {
+        "title": "Beli sampai tiga saham",
+        "body": "Harga naik seiring nama dan ukuran korporasi. Bacalah langsung dari kartu info pemegang saham."
+      },
+      "draw": {
+        "title": "Ambil petak bangunan",
+        "body": "Isi kembali rak menjadi enam petak, dan sisihkan petak yang akan menggabungkan dua korporasi aman."
+      }
+    },
+    "corps": {
+      "kicker": "Tujuh korporasi",
+      "heading": "Tujuh kantor pusat, sebelas panji.",
+      "cta": "Lihat harga saham",
+      "boxTitle": "Isi kotak"
+    },
+    "entry": {
+      "kicker": "Semua layar",
+      "heading": "Langsung ke kondisi meja yang Anda mau.",
+      "setup": {
+        "title": "Siapkan permainan",
+        "body": "Dudukkan 2 sampai 6 pemain, pilih bankir, bagikan $6,000 per orang, lalu undi giliran pertama."
+      },
+      "game": {
+        "title": "Meja permainan",
+        "body": "Papan 10 × 10, rak petak Anda, baki bursa saham, dan kepemilikan setiap pemain."
+      },
+      "merger": {
+        "title": "Selesaikan merger",
+        "body": "Urutkan pemegang saham, bayar bonusnya, lalu simpan, jual, atau tukar saham yang bubar."
+      },
+      "end": {
+        "title": "Skor akhir",
+        "body": "Bayar semua korporasi aktif, jual seluruh saham ke bank, lalu tentukan pemenangnya."
+      },
+      "rules": {
+        "title": "Referensi aturan",
+        "body": "Istilah permainan, tiga langkah satu giliran, merger, penentuan seri, dan akhir permainan."
+      },
+      "tips": {
+        "title": "Tips bursa saham",
+        "body": "Ke mana harus berinvestasi, korporasi mana yang perlu diawasi, dan kapan menukar saham yang bubar."
+      }
+    }
+  },
+  "setup": {
+    "kicker": "Persiapan",
+    "title": "Siapkan permainan Acquire",
+    "description": "Empat langkah singkat: dudukkan pemain, sepakati seberapa terbuka meja ini, undi giliran pertama, lalu bagikan enam petak bangunan per orang. Tidak ada yang disimpan — ini prototipe.",
+    "steps": {
+      "players": {
+        "title": "Pemain",
+        "hint": "Dudukkan 2 sampai 6 investor"
+      },
+      "house": {
+        "title": "Aturan meja",
+        "hint": "Kepemilikan terbuka atau rahasia"
+      },
+      "first": {
+        "title": "Giliran pertama",
+        "hint": "Undi petak terdekat ke 1A"
+      },
+      "deal": {
+        "title": "Buat meja",
+        "hint": "Bagikan kode gabung"
+      }
+    },
+    "players": {
+      "title": "Siapa yang bermain?",
+      "description": "Acquire dimainkan 2 sampai 6 orang. Permainan berlanjut ke kiri dari siapa pun yang jalan pertama.",
+      "countLabel": "Jumlah pemain",
+      "twoPlayerTitle": "Permainan dua pemain.",
+      "twoPlayerBody": "Baki bursa saham dihitung sebagai pemegang saham saat merger.",
+      "twoPlayerLink": "Lihat aturan variannya",
+      "namesLabel": "Nama & bankir",
+      "namesHint": "Bankir membagikan saham dan menangani semua pertukaran uang.",
+      "namePlaceholder": "Pemain {index}",
+      "nameAria": "Nama pemain {index}",
+      "bankerButton": "Bankir",
+      "nameRequired": "Setiap kursi harus punya nama sebelum Anda lanjut.",
+      "descriptionLive": "Beri nama meja Anda dan tentukan berapa kursi yang harus terisi sebelum permainan dimulai.",
+      "tableName": "Nama meja",
+      "tableNamePlaceholder": "Misal: Malam Jumat di Saxon City",
+      "tableNameRequired": "Nama meja minimal 2 karakter.",
+      "yourName": "Nama Anda di meja ini",
+      "yourNamePlaceholder": "Kosongkan untuk memakai nama akun",
+      "seatsHint": "Permainan bisa dimulai setelah {count} kursi terisi."
+    },
+    "house": {
+      "title": "Meja terbuka atau kepemilikan rahasia?",
+      "description": "Putuskan bersama apakah uang dan saham ditampilkan. Permainan menjadi lebih menantang jika disembunyikan, karena pemain harus mengingat apa saja yang sudah dibeli orang lain.",
+      "open": {
+        "title": "Tampilkan semuanya",
+        "body": "Disarankan untuk permainan pertama — saham dan uang tetap terlihat oleh seluruh meja."
+      },
+      "secret": {
+        "title": "Rahasiakan",
+        "body": "Lebih sulit — Anda harus mengingat pembelian lawan dari memori."
+      },
+      "trayNote": "Bagaimanapun juga, setiap pemain boleh bertanya kapan saja berapa banyak saham suatu korporasi yang masih ada di baki bursa saham.",
+      "firstTimeTitle": "Saat pertama kali bermain",
+      "firstTimeDescription": "Tiga pekerjaan sekali saja sebelum permainan pertama."
+    },
+    "first": {
+      "title": "Siapa yang jalan pertama?",
+      "description": "Setiap pemain mengambil satu petak dan meletakkannya terbuka di ruang yang sesuai. Yang meletakkan petak paling dekat ke 1A jalan pertama — 9A lebih dekat ke 1A daripada 1B. Petak tetap di papan.",
+      "emptyTitle": "Belum ada petak yang diambil",
+      "emptyBody": "100 petak bangunan masih tertutup di samping papan.",
+      "drawButton": "Ambil satu petak per pemain",
+      "closest": "Paling dekat ke 1A — jalan pertama",
+      "distance": "Jarak {value}",
+      "firstBadge": "ke-1",
+      "boardNote": "Petak-petak ini tetap terbuka. Jika ada yang bersebelahan, semuanya masih belum terinkorporasi sampai petak lain menyatukannya.",
+      "drawAgain": "Undi ulang",
+      "playerFallback": "Pemain {index}"
+    },
+    "deal": {
+      "title": "Bagikan dan mulai",
+      "description": "Setiap pemain mengambil {count} petak bangunan dan menegakkannya agar tidak terlihat orang lain.",
+      "playerLine": "{money} · {tiles} petak · 1 kartu info",
+      "summaryPlayers": "Pemain",
+      "summaryBanker": "Bankir",
+      "summaryHoldings": "Kepemilikan",
+      "holdingsOpen": "Ditampilkan",
+      "holdingsSecret": "Rahasia",
+      "start": "Mulai permainan",
+      "startToast": "Meja sudah siap. Semoga berhasil!",
+      "descriptionLive": "Setelah semua pemain bergabung, tuan rumah membagikan {count} petak bangunan per orang.",
+      "create": "Buat meja & dapatkan kode",
+      "createdToast": "Meja dibuat. Kode gabung: {code}",
+      "lobbyNote": "Anda akan masuk ke ruang tunggu dan bisa membagikan kode gabung ke pemain lain.",
+      "unnamed": "(belum diberi nama)"
+    },
+    "aside": {
+      "moneyTitle": "Uang awal",
+      "billLine": "{count} × {denomination}",
+      "perPlayer": "Per pemain",
+      "checklistTitle": "Daftar persiapan",
+      "checklistDescription": "Setiap permainan, sebelum giliran pertama."
+    },
+    "firstTimeSteps": [
+      {
+        "title": "Buka kemasan",
+        "body": "Keluarkan semua komponen dari plastik pembungkus, lalu buang sampahnya."
+      },
+      {
+        "title": "Lepas kartu informasi",
+        "body": "Lepaskan keenam kartu informasi dengan hati-hati, lalu buang sisanya."
+      },
+      {
+        "title": "Pasang panji",
+        "body": "Lepaskan 11 panji korporasi dari rangkanya dan masukkan ke gedung kantor pusat, cocokkan nomor pada rangka dengan gambar bernomor."
+      }
+    ],
+    "setupSteps": [
+      {
+        "title": "Letakkan papan permainan",
+        "body": "Taruh papan permainan di tengah semua pemain."
+      },
+      {
+        "title": "Tumpuk petak bangunan",
+        "body": "Letakkan 100 petak bangunan tertutup di samping papan permainan."
+      },
+      {
+        "title": "Pilih bankir",
+        "body": "Bankir membagikan saham dan menangani semua pertukaran uang, serta menata tujuh gedung kantor pusat dan kartu saham di baki bursa saham, dipisahkan per warna."
+      },
+      {
+        "title": "Bagikan uang awal",
+        "body": "Setiap pemain menerima empat lembar $1,000, tiga lembar $500, dan lima lembar $100 — total $6,000."
+      },
+      {
+        "title": "Simpan sisanya di bank",
+        "body": "Pisahkan lembar uang yang tersisa menurut nilainya menjadi empat tumpukan di samping baki bursa saham."
+      },
+      {
+        "title": "Bagikan kartu info",
+        "body": "Setiap pemain mengambil satu kartu info dan menyimpannya di depannya."
+      }
+    ],
+    "descriptionLive": "Tiga langkah singkat: beri nama meja, sepakati aturan meja, lalu bagikan kode gabung ke pemain lain."
+  },
+  "game": {
+    "kicker": "Ronde {round} · giliran berpindah ke kiri",
+    "title": "Giliran {name}",
+    "description": "Letakkan petak bangunan, beli sampai tiga saham, lalu ambil petak pengganti. Meja ini tersimpan di server — pemain lain melihat perubahannya.",
+    "preview": {
+      "live": "Sedang bermain",
+      "empty": "Kosong",
+      "loading": "Memuat"
+    },
+    "holdings": {
+      "open": "Meja terbuka",
+      "secret": "Rahasia"
+    },
+    "board": {
+      "title": "Saxon City",
+      "subtitle": "10 × 10 ruang · {count} petak bangunan tertutup",
+      "legendUnincorporated": "Belum terinkorporasi",
+      "legendEmpty": "Ruang kosong",
+      "legendHq": "Kantor pusat",
+      "clickHint": "Klik {tile} di papan untuk meletakkannya",
+      "space": {
+        "empty": "{tile} — ruang kosong",
+        "inHand": "{tile} — ada di tangan Anda, klik untuk meletakkan",
+        "unincorporated": "{tile} — petak bangunan belum terinkorporasi",
+        "corp": "{tile} — {corp}",
+        "corpSized": "{tile} — {corp} ({count} petak)",
+        "hqSuffix": " · kantor pusat"
+      }
+    },
+    "turn": {
+      "title": "Giliran Anda, {name}",
+      "subtitle": "Enam petak berdiri di depan Anda — tidak ada orang lain yang bisa melihatnya.",
+      "reset": "Ulang giliran",
+      "resetToastTitle": "Giliran diulang",
+      "resetToastBody": "Kembali ke langkah 1 — letakkan petak bangunan.",
+      "rackLabel": "Petak bangunan Anda",
+      "checkUnplayable": "Cek petak tak terpakai",
+      "buy": "Beli saham",
+      "skipBuy": "Lewati pembelian",
+      "skipBuyToast": "Tidak ada saham yang dibeli giliran ini",
+      "draw": "Ambil petak",
+      "drawToastTitle": "Mengambil satu petak bangunan",
+      "drawToastBody": "Permainan berlanjut ke kiri.",
+      "mergerScreen": "Layar merger",
+      "endGame": "Akhiri permainan",
+      "placedToast": "Meletakkan {tile}",
+      "foundedToastTitle": "{corp} didirikan",
+      "foundedToastBody": "Anda menerima kartu saham bonus pendiri.",
+      "boughtToastTitle": "Membeli {count} saham",
+      "boughtToastBody": "Membayar {amount} ke bank.",
+      "setAsideToastTitle": "Petak disisihkan",
+      "setAsideToastBody": "Dua petak pengganti diambil dari tumpukan tertutup.",
+      "refresh": "Muat ulang",
+      "waiting": "Menunggu {name} menyelesaikan gilirannya.",
+      "setAsideList": "Disisihkan di luar permainan: {tiles}",
+      "mergerToast": "Merger terpicu",
+      "mergerToastBody": "Selesaikan merger sebelum melanjutkan giliran."
+    },
+    "steps": {
+      "place": {
+        "title": "Letakkan petak bangunan",
+        "hint": "Pilih satu petak dari rak Anda"
+      },
+      "buy": {
+        "title": "Beli saham",
+        "count": "{count} dari 3 dibeli"
+      },
+      "draw": {
+        "title": "Ambil petak bangunan",
+        "hint": "Isi rak kembali menjadi enam"
+      }
+    },
+    "hints": {
+      "grow": "Memperbesar {corp} menjadi {size} petak",
+      "nothing": "Tidak ada petak bersebelahan — tidak terjadi apa-apa",
+      "found": "Mendirikan korporasi bersama {tile}",
+      "effect": {
+        "found": "Mendirikan",
+        "grow": "Memperbesar",
+        "merge": "Merger",
+        "nothing": "Tidak ada",
+        "unplayable": "Tak terpakai"
+      },
+      "illegal": "Tidak bisa dimainkan sekarang"
+    },
+    "players": {
+      "title": "Pemain",
+      "openNote": "Uang dan saham ditampilkan pada permainan ini.",
+      "secretNote": "Kepemilikan dirahasiakan — catat sendiri.",
+      "holdingsHidden": "kepemilikan disembunyikan",
+      "noStock": "Belum ada kartu saham",
+      "broke": "Kehabisan uang — masih boleh meletakkan dan mengambil petak, tetapi tidak bisa membeli saham sampai ada bonus yang dibayarkan."
+    },
+    "bank": {
+      "paysBonuses": "Bank membayar semua bonus",
+      "tilesFacedown": "{count} petak tertutup",
+      "hqAvailable": "{count} kantor pusat tersedia"
+    },
+    "market": {
+      "title": "Baki bursa saham",
+      "description": "Harga per saham pada ukuran korporasi saat ini.",
+      "sizeTier": "{count} petak · tier {tier}",
+      "industryTier": "{industry} · tier {tier}",
+      "inTray": "di baki"
+    },
+    "activity": {
+      "title": "Aktivitas",
+      "emptyTitle": "Belum ada yang terjadi",
+      "emptyBody": "Peletakan petak, pendirian korporasi, pembelian, dan pembayaran bonus akan muncul di sini seiring permainan berjalan."
+    },
+    "log": {
+      "drewTile": "mengambil satu petak bangunan",
+      "outOfMoney": "kehabisan uang",
+      "outOfMoneyDetail": "Tidak bisa membeli saham sampai bonus dibayarkan atau saham yang bubar dijual.",
+      "placedTile": "meletakkan {tile}",
+      "fernGrew": "Fern tumbuh menjadi {size} petak.",
+      "boughtEtchRoam": "membeli 2 Etch, 1 Roam",
+      "paidBank": "Membayar {amount} ke bank.",
+      "foundedAt": "mendirikan {corp} di {tile}",
+      "founderBonus": "Menerima kartu saham bonus pendiri.",
+      "receivedPrimary": "menerima bonus pemegang saham utama",
+      "receivedPrimaryDetail": "{amount} — Nest bubar dengan {size} petak.",
+      "merged": "menggabungkan {defunct} ke dalam {survivor}",
+      "mergedDetail": "{corp} kini aman dengan 10+ petak.",
+      "playerJoined": "bergabung ke meja",
+      "gameStarted": "Permainan dimulai — {name} jalan pertama",
+      "gameStartedDetail": "Petak {tile} paling dekat ke 1A.",
+      "grewCorp": "memperbesar {corp} menjadi {size} petak",
+      "mergerTriggered": "memicu merger dengan petak {tile}",
+      "boughtStocks": "membeli {summary}",
+      "noFounderBonus": "Saham korporasi itu sudah habis — tidak ada bonus pendiri.",
+      "setAsideTiles": "menyisihkan {count} petak tak terpakai",
+      "setAsideDetail": "{count} petak pengganti diambil.",
+      "bagEmpty": "tumpukan petak sudah habis",
+      "survivorChosen": "memilih {corp} sebagai korporasi yang bertahan",
+      "bonusPRIMARY": "menerima bonus pemegang saham utama {corp}",
+      "bonusSECONDARY": "menerima bonus pemegang saham kedua {corp}",
+      "bonusTERTIARY": "menerima bonus pemegang saham ketiga {corp}",
+      "bonusAmount": "{amount} dibayarkan oleh bank.",
+      "disposedStock": "melepas saham {corp} yang bubar",
+      "disposedDetail": "Simpan {keep} · jual {sell} ({amount}) · tukar jadi {trade} saham.",
+      "mergerComplete": "Merger selesai — {corp} kini {size} petak",
+      "gameEnded": "{name} mengumumkan akhir permainan",
+      "gameEndedDetail": "{winner} menang dengan {amount}."
+    },
+    "inspector": {
+      "openDescription": "Saham dinilai memakai harga papan korporasi saat ini. Saham korporasi aktif tidak bisa dijual di tengah permainan.",
+      "secretDescription": "Kepemilikan dirahasiakan pada permainan ini — panel ini hanya untuk prototipe.",
+      "noStock": "Belum ada kartu saham.",
+      "cash": "Uang",
+      "stockValue": "Nilai saham"
+    },
+    "unplayableReason": "Akan menggabungkan {a} ({aSize} petak) dan {b} ({bSize} petak) — keduanya aman.",
+    "found": {
+      "title": "Anda mendirikan korporasi",
+      "description": "Pilih satu gedung kantor pusat dari baki bursa saham dan letakkan di salah satu petak yang baru terinkorporasi. Lalu ambil kartu saham bonus pendiri Anda.",
+      "availableLabel": "Kantor pusat yang tersedia",
+      "corpTrayLine": "{industry} · {count} saham di baki",
+      "noneLeft": "Ketujuh gedung kantor pusat sudah bermain — Anda tidak boleh mendirikan korporasi kedelapan.",
+      "placeLabel": "Letakkan kantor pusat di",
+      "bonusTitle": "Bonus pendiri.",
+      "bonusBody": "Anda menerima satu kartu saham gratis di {corp} begitu korporasi itu didirikan. Jika semua kartu sahamnya sudah habis dibagikan, tidak ada bonus yang diberikan.",
+      "bonusCorpFallback": "korporasi baru",
+      "confirm": "Dirikan {corp}",
+      "confirmFallback": "korporasi"
+    },
+    "buy": {
+      "title": "Beli saham",
+      "description": "Anda boleh membeli sampai tiga saham di korporasi aktif mana pun — atau tidak membeli sama sekali. Harga ditentukan oleh nama dan ukuran korporasi saat ini.",
+      "rowLine": "{count} petak · {price} tiap saham · {tray}",
+      "soldOut": "habis",
+      "inTray": "{count} di baki",
+      "addAria": "Tambah satu saham {corp}",
+      "removeAria": "Kurangi satu saham {corp}",
+      "selected": "Saham dipilih",
+      "selectedValue": "{count} dari {max}",
+      "payable": "Dibayarkan ke bank",
+      "yourMoney": "Uang Anda",
+      "overdrawn": "Uang tidak cukup. Tidak ada pinjaman — baik dari pemain maupun dari bank.",
+      "buyNothing": "Tidak beli apa pun",
+      "pay": "Bayar"
+    },
+    "unplayable": {
+      "title": "Petak bangunan tak terpakai",
+      "description": "Sebuah petak tak terpakai jika akan menggabungkan korporasi aman dan membuatnya bubar. Sisihkan terbuka di luar permainan, lalu ambil petak pengganti sebanyak itu.",
+      "emptyTitle": "Semua petak di rak Anda bisa dimainkan",
+      "emptyBody": "Tidak ada yang perlu disisihkan giliran ini.",
+      "note": "Petak yang akan membentuk korporasi kedelapan tidak terhitung tak terpakai — simpan saja sampai ada gedung kantor pusat yang kosong.",
+      "keep": "Simpan dulu",
+      "setAside": "Sisihkan & ambil {count}"
+    },
+    "endGame": {
+      "title": "Umumkan akhir permainan?",
+      "description": "Anda boleh mengumumkan akhir permainan bila salah satu syarat di bawah terpenuhi — tetapi tidak wajib. Teruslah bermain jika memperbesar korporasi lebih menguntungkan. Setelah mengumumkan, Anda masih boleh menyelesaikan giliran.",
+      "condAllSafe": "Semua korporasi aktif sudah aman ({size}+ petak)",
+      "condLargest": "Satu korporasi aktif punya {size}+ petak — saat ini {current}",
+      "keepPlaying": "Lanjut bermain",
+      "announce": "Umumkan & hitung skor",
+      "notMet": "Belum ada syarat terpenuhi",
+      "announcedToast": "Permainan diakhiri. Skor sudah dihitung.",
+      "notYourTurn": "Hanya pemain yang sedang giliran"
+    },
+    "empty": {
+      "title": "Tidak ada permainan di meja",
+      "body": "Papan masih kosong, 100 petak bangunan masih tertutup, dan ketujuh gedung kantor pusat ada di baki bursa saham. Siapkan permainan untuk mulai mendirikan korporasi di Saxon City."
+    },
+    "waitingTitle": "Giliran {name}",
+    "joinCode": "Kode {code}",
+    "mergerBanner": {
+      "title": "Merger menunggu diselesaikan",
+      "body": "Bonus pemegang saham harus dibayar sebelum permainan berlanjut."
+    }
+  },
+  "merger": {
+    "kicker": "Merger sedang berlangsung",
+    "title": "{defunct} bergabung ke dalam {survivor}",
+    "description": "{name} meletakkan {tile} dan menghubungkan dua korporasi. Yang lebih kecil bubar dan petak bangunannya bergabung ke korporasi yang bertahan.",
+    "stepOne": "1 · Bonus pemegang saham",
+    "stepTwo": "2 · Simpan, jual, atau tukar",
+    "bonus": {
+      "title": "Tentukan siapa yang dapat bonus",
+      "description": "Setiap pemain mengungkapkan berapa tepatnya saham {corp} yang dimiliki. Petak pemicu {tile} tidak dihitung ke ukuran kedua korporasi.",
+      "colPlayer": "Pemain",
+      "colStock": "Saham {corp}",
+      "colRank": "Peringkat",
+      "colBonus": "Bonus",
+      "noStock": "Tidak punya saham {corp} — tidak dapat bonus",
+      "paidOut": "Dibayarkan oleh bankir",
+      "infoCardLabel": "Membaca kartu info · {corp} dengan {size} petak",
+      "continue": "Bonus dibayar — lanjut",
+      "holdingsLabel": "Kepemilikan:",
+      "nobodyHolds": "Tidak ada yang memegang saham {corp} — tidak ada bonus.",
+      "pay": "Bayarkan bonus",
+      "paidToast": "Bonus pemegang saham dibayarkan.",
+      "waiting": "Menunggu {name} membayarkan bonus."
+    },
+    "disposal": {
+      "title": "Simpan, jual, atau tukar saham {corp}",
+      "description": "Mulai dari pemicu merger lalu searah jarum jam, setiap pemain yang memegang saham bubar memutuskan apa yang akan dilakukan. Menjual dibayar {price} per saham; menukar memberi satu saham {survivor} untuk setiap dua saham {defunct}.",
+      "noStock": "{name} tidak punya saham {corp} — tidak ada yang perlu dilakukan.",
+      "mergemakerNote": "pemicu merger — jalan pertama",
+      "playerLine": "{count} saham bubar · bonus {amount} diterima",
+      "keepLabel": "Simpan",
+      "keepHint": "{corp} bisa saja didirikan lagi nanti",
+      "sellLabel": "Jual",
+      "sellHint": "{price} per saham ke bank",
+      "tradeLabel": "Tukar",
+      "tradeHint": "2 → 1 {corp}",
+      "moreAria": "Tambah ke {option}",
+      "lessAria": "Kurangi dari {option}",
+      "cashFromSale": "Uang dari penjualan:",
+      "stockReceived": "Saham {corp} diterima:",
+      "oddLeft": "Satu saham tersisa — penukaran dilakukan berpasangan.",
+      "complete": "Selesaikan merger",
+      "completeToastTitle": "Merger selesai",
+      "completeToastBody": "{corp} sekarang punya {size} petak bangunan.",
+      "done": "Selesai — simpan {keep}, jual {sell}, tukar jadi {trade} saham.",
+      "doneToast": "Keputusan Anda dicatat.",
+      "confirm": "Konfirmasi",
+      "waitingFor": "Menunggu keputusan {name}.",
+      "queued": "Menunggu giliran."
+    },
+    "board": {
+      "title": "Kondisi papan sekarang",
+      "subtitle": "{tile} bersebelahan dengan petak di kedua korporasi."
+    },
+    "summary": {
+      "title": "Ringkasan merger",
+      "survives": "{corp} bertahan",
+      "survivesBody": "{from} petak → {to} setelah menyerap {defunct} dan petak pemicu. Tidak ada pembayaran untuk saham korporasi yang bertahan, tetapi harganya sekarang {price} per saham.",
+      "defunct": "{corp} bubar",
+      "defunctBody": "{size} petak. Gedung kantor pusatnya kembali ke baki bursa saham dan bisa mendirikan korporasi baru nanti.",
+      "noteTies": "Bonus yang seri dibagi dua dan dibulatkan ke atas ke ratusan terdekat.",
+      "noteSafe": "Korporasi dengan sepuluh petak atau lebih sudah aman dan tidak akan pernah bubar. Dua korporasi aman tidak bisa merger.",
+      "noteMulti": "Bila tiga korporasi atau lebih merger, yang terbesar bertahan dan sisanya diselesaikan satu per satu, dari yang terbesar.",
+      "survivesLive": "Sekarang {size} petak · {price} per saham · {left} saham tersisa di baki.",
+      "resolved": "(sudah diselesaikan)"
+    },
+    "tieExamples": [
+      {
+        "title": "Seri untuk pemegang saham utama",
+        "holdings": "Liz 3 · Charlie 3 · Courtney 1",
+        "rule": "Jumlahkan bonus utama + kedua, bagi dua, bulatkan ke atas ke ratusan terdekat.",
+        "math": "($7,000 + $5,000) ÷ 2 = $6,000 per orang",
+        "outcome": "Liz dan Charlie masing-masing menerima $6,000. Courtney menjadi pemegang saham kedua dan menerima bonus ketiga sebesar $3,500."
+      },
+      {
+        "title": "Seri untuk pemegang saham kedua",
+        "holdings": "Liz 3 · Charlie 2 · Courtney 2",
+        "rule": "Jumlahkan bonus kedua + ketiga, bagi dua, bulatkan ke atas.",
+        "math": "($5,000 + $3,500) ÷ 2 = $4,250 → $4,300 per orang",
+        "outcome": "Liz menerima bonus utama $7,000. Charlie dan Courtney masing-masing menerima $4,300. Tidak ada lagi yang menerima bonus ketiga."
+      },
+      {
+        "title": "Seri untuk pemegang saham ketiga",
+        "holdings": "Liz 4 · Charlie 3 · Courtney 1 · Amanda 1",
+        "rule": "Pemain yang seri membagi bonus ketiga, dibulatkan ke atas.",
+        "math": "$3,500 ÷ 2 = $1,750 → $1,800 per orang",
+        "outcome": "Liz menerima $7,000, Charlie $5,000, sedangkan Courtney dan Amanda masing-masing $1,800."
+      },
+      {
+        "title": "Hanya satu pemegang saham",
+        "holdings": "Liz 4 · yang lain 0",
+        "rule": "Satu-satunya pemegang saham menerima bonus utama sekaligus bonus ketiga.",
+        "math": "$7,000 + $3,500 = $10,500",
+        "outcome": "Liz menerima $10,500. Bonus kedua tidak dibayarkan."
+      }
+    ],
+    "titleUnresolved": "Merger menunggu penyelesaian",
+    "survivor": {
+      "title": "Pilih korporasi yang bertahan",
+      "description": "Kedua korporasi berukuran sama, jadi pemicu merger yang memutuskan mana yang bertahan.",
+      "chosen": "{corp} dipilih untuk bertahan.",
+      "waiting": "Menunggu {name} memilih korporasi yang bertahan."
+    }
+  },
+  "end": {
+    "kicker": "Ronde {round} · diumumkan oleh {name}",
+    "title": "Permainan berakhir",
+    "trigger": "Roam mencapai {size} petak bangunan — 38 atau lebih mengakhiri permainan.",
+    "winnerLabel": "Pemenang",
+    "winnerBreakdown": "Uang {cash} + bonus {bonus} + penjualan saham {sales}",
+    "finalTotal": "Total akhir",
+    "step1": {
+      "title": "1 · Bayar semua korporasi aktif",
+      "description": "Bonus pemegang saham utama, kedua, dan ketiga dibayarkan untuk keempat korporasi yang bertahan, sama seperti setelah merger.",
+      "corpLine": "{size} petak · {price}/saham",
+      "noneActive": "Tidak ada korporasi aktif saat permainan berakhir."
+    },
+    "step2": {
+      "title": "2 · Jual semua saham ke bank",
+      "description": "Setiap saham dijual dengan harga sesuai nama dan ukuran akhir korporasinya. Saham korporasi yang sudah tidak ada di papan tidak bernilai.",
+      "colPlayer": "Pemain",
+      "colSaleValue": "Nilai penjualan",
+      "pricePerStock": "Harga per saham",
+      "worthless": "Tidak bernilai — sudah tidak ada di papan:"
+    },
+    "step3": {
+      "title": "3 · Hitung uangnya",
+      "description": "Pemain dengan uang terbanyak menang.",
+      "breakdown": "uang {cash} · bonus {bonus} · saham {sales}"
+    },
+    "board": {
+      "title": "Papan akhir",
+      "subtitle": "Empat korporasi aman · 82 dari 100 petak bangunan dimainkan.",
+      "subtitleLive": "{count} korporasi aktif · {played} petak di papan."
+    },
+    "how": {
+      "title": "Bagaimana permainan berakhir",
+      "body1": "Seorang pemain boleh mengumumkan akhir permainan ketika semua korporasi aktif sudah aman, atau ketika satu korporasi mencapai tiga puluh delapan petak bangunan atau lebih. Mengumumkan bersifat opsional — {name} bisa saja terus bermain untuk memperbesar kepemilikannya.",
+      "body2": "Setelah pengumuman, pemain itu menyelesaikan gilirannya, lalu bonus dibayarkan, semua saham dijual, dan uang dihitung."
+    },
+    "triggerAllSafe": "Semua korporasi aktif sudah aman — permainan boleh diakhiri."
+  },
+  "rules": {
+    "kicker": "Referensi aturan",
+    "title": "Cara bermain Acquire",
+    "description": "Pemain dengan uang terbanyak di akhir permainan menang. Anda menghasilkan uang dengan membentuk korporasi, membeli saham yang tepat pada waktu yang tepat, serta melakukan merger dan memperbesar korporasi tempat Anda memegang saham.",
+    "tocTitle": "Di halaman ini",
+    "quick": {
+      "infoCard": "Kartu info pemegang saham",
+      "twoPlayer": "Varian dua pemain",
+      "tips": "Tips bursa saham"
+    },
+    "cta": {
+      "title": "Siap bermain?",
+      "body": "Dudukkan 2 sampai 6 pemain dan bagikan $6,000 per orang."
+    },
+    "openInfoCard": "Buka kartu info",
+    "contents": {
+      "kicker": "Isi kotak",
+      "title": "Isi permainan",
+      "corpsTitle": "Korporasi & panji",
+      "corpsDescription": "Tujuh gedung kantor pusat ikut bermain; empat panji menjadi cadangan.",
+      "items": {
+        "gameboard": "Papan permainan",
+        "buildingTiles": "Petak bangunan",
+        "hq": "Gedung kantor pusat",
+        "banners": "Panji korporasi",
+        "tray": "Baki bursa saham",
+        "stockCards": "Kartu saham",
+        "infoCards": "Kartu info",
+        "moneyPack": "Paket uang"
+      }
+    },
+    "terms": {
+      "kicker": "Kosakata",
+      "title": "Istilah permainan",
+      "filterPlaceholder": "Filter istilah — coba “aman” atau “merger”",
+      "emptyTitle": "Tidak ada istilah yang cocok dengan “{query}”",
+      "emptyBody": "Coba “korporasi”, “pemegang saham”, atau “petak”.",
+      "items": [
+        {
+          "term": "Petak bangunan bersambung",
+          "definition": "Dua petak bangunan atau lebih yang bersebelahan — bukan diagonal — dianggap bersambung."
+        },
+        {
+          "term": "Petak bangunan belum terinkorporasi",
+          "definition": "Petak bangunan yang tidak bersebelahan dengan petak lain, dan/atau petak yang menjadi bagian kelompok petak bersambung yang belum satu pun memiliki gedung kantor pusat."
+        },
+        {
+          "term": "Korporasi",
+          "definition": "Dua petak bangunan bersambung atau lebih dengan gedung kantor pusat di salah satunya. Petak dalam korporasi disebut terinkorporasi."
+        },
+        {
+          "term": "Korporasi aktif",
+          "definition": "Korporasi yang ada di papan permainan dianggap aktif."
+        },
+        {
+          "term": "Korporasi aman",
+          "definition": "Korporasi dengan sepuluh petak bangunan atau lebih. Korporasi aman tidak akan pernah bubar."
+        },
+        {
+          "term": "Korporasi bubar",
+          "definition": "Korporasi terurai dan bubar ketika bergabung dengan korporasi yang lebih besar."
+        },
+        {
+          "term": "Pendiri korporasi",
+          "definition": "Pemain yang membuat korporasi dengan menyatukan dua petak bangunan atau lebih dan meletakkan gedung kantor pusat di salah satunya."
+        },
+        {
+          "term": "Saham bonus pendiri",
+          "definition": "Pendiri korporasi mendapat satu kartu saham gratis korporasi itu begitu ia mendirikannya."
+        },
+        {
+          "term": "Pemegang saham utama, kedua, dan ketiga",
+          "definition": "Pemain yang memiliki saham terbanyak, terbanyak kedua, dan terbanyak ketiga di sebuah korporasi."
+        },
+        {
+          "term": "Bonus pemegang saham",
+          "definition": "Uang yang dibagikan kepada pemegang saham korporasi yang bubar saat merger, dan dibagikan lagi untuk setiap korporasi aktif di akhir permainan."
+        },
+        {
+          "term": "Merger",
+          "definition": "Ketika seorang pemain meletakkan petak bangunan yang menghubungkan dua korporasi atau lebih, terjadilah merger."
+        },
+        {
+          "term": "Pemicu merger",
+          "definition": "Pemain yang meletakkan petak bangunan yang menghubungkan dua korporasi atau lebih."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "how-to-win",
+        "kicker": "Tujuan",
+        "title": "Cara menang",
+        "blocks": [
+          {
+            "body": "Pemain dengan uang terbanyak di akhir permainan menang. Anda menghasilkan uang dengan membentuk korporasi, membeli saham yang tepat pada waktu yang tepat, serta melakukan merger dan memperbesar korporasi tempat Anda memegang saham."
+          },
+          {
+            "body": "Saxon City sedang ramai dengan perusahaan rintisan di bidang hiburan, mode, komunikasi, energi, properti, kuliner, dan perjalanan. Raih kekayaan dengan mendirikan, berinvestasi pada, dan menggabungkan mereka."
+          }
+        ]
+      },
+      {
+        "id": "place-a-tile",
+        "kicker": "Giliran Anda, langkah satu",
+        "title": "1 · Letakkan petak bangunan",
+        "blocks": [
+          {
+            "body": "Pilih salah satu petak bangunan Anda dan letakkan di ruang yang sesuai pada papan. Saat Anda meletakkan petak bangunan, salah satu dari empat hal berikut terjadi."
+          },
+          {
+            "heading": "Tidak terjadi apa-apa",
+            "body": "Jika Anda meletakkan petak bangunan di ruang yang tidak bersebelahan dengan petak lain, Anda hanya meletakkan sebuah bangunan. Tidak ada yang terjadi."
+          },
+          {
+            "heading": "Anda mendirikan korporasi",
+            "body": "Jika Anda meletakkan petak bangunan di samping sejumlah petak yang belum terinkorporasi, Anda mendirikan korporasi. Segera pilih satu gedung kantor pusat dari baki bursa saham, letakkan di salah satu petak yang baru terinkorporasi, lalu ambil satu kartu saham korporasi itu — bonus pendiri Anda.",
+            "callout": {
+              "tone": "warn",
+              "text": "Jika semua kartu saham korporasi itu sudah habis dibagikan, Anda tidak menerima bonus pendiri. Jika ketujuh gedung kantor pusat sudah bermain, Anda tidak boleh meletakkan petak yang akan mendirikan korporasi baru."
+            }
+          },
+          {
+            "heading": "Anda memperbesar korporasi",
+            "body": "Jika Anda meletakkan petak bangunan di samping petak yang sudah terinkorporasi, Anda menambah satu petak ke korporasi itu dan korporasinya tumbuh satu petak lebih besar."
+          },
+          {
+            "heading": "Anda menggabungkan korporasi",
+            "body": "Jika Anda meletakkan petak bangunan sehingga menghubungkan dua korporasi atau lebih, korporasi-korporasi itu merger, dan yang lebih kecil menjadi bagian dari yang lebih besar. Korporasi dengan sepuluh petak bangunan atau lebih sudah aman dan tidak bisa diserap. Dua korporasi aman tidak bisa merger."
+          }
+        ]
+      },
+      {
+        "id": "mergers",
+        "kicker": "Giliran Anda, lanjutan langkah satu",
+        "title": "Menyelesaikan merger",
+        "blocks": [
+          {
+            "body": "Ketika Anda menggabungkan dua korporasi, segera lakukan hal berikut.",
+            "numbered": [
+              "Hitung petak bangunan di setiap korporasi. Jangan hitung petak bangunan yang memicu merger.",
+              "Ambil gedung kantor pusat dari korporasi yang lebih kecil dan kembalikan ke baki permainan. Petak-petaknya kini menjadi bagian korporasi yang lebih besar. Jika kedua korporasi berukuran sama, pemicu merger yang memutuskan mana yang bertahan.",
+              "Bagikan bonus pemegang saham. Tidak ada pembayaran untuk saham korporasi yang bertahan, tetapi nilai sahamnya bisa naik karena korporasi itu bertambah besar.",
+              "Mulai dari pemicu merger lalu searah jarum jam, pemain yang memegang saham korporasi bubar boleh menyimpannya, menjualnya ke bank sesuai harga kartu info, atau menukar dua saham bubar dengan satu saham korporasi yang bertahan."
+            ]
+          },
+          {
+            "heading": "Tiga korporasi atau lebih",
+            "body": "Korporasi terbesar bertahan dan yang lebih kecil bubar. Pemicu merger memutuskan bila ada yang berukuran sama. Korporasi yang lebih kecil diselesaikan satu per satu, dari terbesar ke terkecil, dan pemicu merger selalu jalan pertama saat melepas saham."
+          }
+        ]
+      },
+      {
+        "id": "bonuses",
+        "kicker": "Membaca kartu info",
+        "title": "Membagikan bonus pemegang saham",
+        "blocks": [
+          {
+            "body": "Petak pemicu merger tidak menambah ukuran korporasi mana pun saat bonus ditentukan.",
+            "numbered": [
+              "Setiap pemain mengungkapkan berapa tepatnya saham korporasi bubar yang dimilikinya. Terbanyak, terbanyak kedua, dan terbanyak ketiga adalah pemegang saham utama, kedua, dan ketiga. Pemain tanpa saham tidak menerima bonus.",
+              "Bankir membayar bonus dari bank sesuai kartu info pemegang saham: cari nama korporasinya, lihat ke bawah pada kolom ukuran korporasi, lalu baca ke samping pada barisnya."
+            ]
+          },
+          {
+            "heading": "Hanya satu pemegang saham",
+            "body": "Jika hanya satu pemain memegang saham korporasi yang bubar, pemain itu menerima bonus utama sekaligus bonus ketiga."
+          },
+          {
+            "heading": "Seri",
+            "bullets": [
+              "Seri untuk utama: jumlahkan bonus utama dan kedua, bagi dua, bulatkan ke atas ke ratusan terdekat. Pemegang saham kedua menerima bonus ketiga, dan pemegang saham ketiga tidak menerima apa pun.",
+              "Seri untuk kedua: jumlahkan bonus kedua dan ketiga, bagi dua, bulatkan ke atas. Pemain dengan saham terbanyak ketiga tidak menerima apa pun.",
+              "Seri untuk ketiga: pemain yang seri membagi bonus ketiga, dibulatkan ke atas."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "buy-stocks",
+        "kicker": "Giliran Anda, langkah dua",
+        "title": "2 · Beli saham",
+        "blocks": [
+          {
+            "body": "Setelah meletakkan petak bangunan, Anda boleh — tidak wajib — membeli sampai tiga saham di korporasi aktif mana pun. Anda bisa membeli beberapa saham di korporasi yang sama atau menyebarnya ke beberapa korporasi. Harga saham bergantung pada nama dan ukuran korporasi."
+          },
+          {
+            "heading": "Kehabisan uang",
+            "body": "Jika uang Anda habis, Anda masih boleh meletakkan dan mengambil petak bangunan setiap giliran, tetapi tidak boleh membeli saham. Anda harus menunggu sampai menerima bonus pemegang saham atau menjual saham korporasi yang bubar. Saham korporasi aktif tidak bisa dijual kapan pun selama permainan, dan tidak ada pinjaman — baik dari pemain maupun dari bank."
+          }
+        ]
+      },
+      {
+        "id": "draw-a-tile",
+        "kicker": "Giliran Anda, langkah tiga",
+        "title": "3 · Ambil petak bangunan",
+        "blocks": [
+          {
+            "body": "Di akhir giliran Anda, ambil satu petak bangunan dari tumpukan tertutup."
+          },
+          {
+            "body": "Anda juga boleh memeriksa petak Anda untuk mencari yang tak terpakai — petak yang akan menggabungkan korporasi aman dan membuatnya bubar. Sisihkan petak tak terpakai secara terbuka, di luar permainan, lalu ambil penggantinya sebanyak itu. Petak tak terpakai yang baru harus menunggu giliran Anda berikutnya untuk disisihkan.",
+            "callout": {
+              "tone": "info",
+              "text": "Petak bangunan yang akan membentuk korporasi kedelapan tidak terhitung tak terpakai."
+            }
+          }
+        ]
+      },
+      {
+        "id": "end-of-game",
+        "kicker": "Mencairkan semuanya",
+        "title": "Akhir permainan",
+        "blocks": [
+          {
+            "body": "Permainan berakhir ketika seorang pemain mengumumkan bahwa semua korporasi aktif sudah aman, atau bahwa satu korporasi aktif terdiri dari tiga puluh delapan petak bangunan atau lebih. Pemain tidak wajib mengumumkan akhir permainan jika lebih menguntungkan untuk terus bermain. Setelah mengumumkan, pemain itu boleh menyelesaikan gilirannya.",
+            "numbered": [
+              "Bayarkan bonus pemegang saham utama, kedua, dan ketiga untuk semua korporasi aktif, sama seperti setelah merger.",
+              "Pemain menjual semua saham ke bank dengan harga sesuai nama dan ukuran korporasinya. Saham korporasi yang tidak ada di papan tidak bernilai.",
+              "Setiap pemain menjumlahkan uangnya — pemain dengan uang terbanyak menang!"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "infoCard": {
+    "kicker": "Referensi",
+    "title": "Kartu info pemegang saham",
+    "description": "Harga saham dan bonus pemegang saham hanya bergantung pada dua hal: nama korporasi dan berapa petak bangunan yang dimilikinya saat ini.",
+    "chartTitle": "Bagan lengkap",
+    "chartDescription": "Enam kartu info identik ada di dalam kotak — satu untuk tiap pemain. Baris yang disorot mengikuti pencarian di sebelah kanan.",
+    "lookupTitle": "Cari harga",
+    "lookupDescription": "Pilih korporasi dan ukurannya saat ini.",
+    "sizeLabel": "Ukuran korporasi",
+    "tilesUnit": "petak bangunan",
+    "smallerAria": "Perkecil korporasi",
+    "largerAria": "Perbesar korporasi",
+    "safeNote": "Pada {size}+ petak, korporasi ini aman dan tidak akan pernah bubar.",
+    "corpLine": "{industry} · tier {tier} · {size} petak",
+    "rowPrice": "Harga beli & jual",
+    "rowPrimary": "Bonus utama",
+    "rowSecondary": "Bonus kedua",
+    "rowTertiary": "Bonus ketiga",
+    "threeStocks": "Tiga saham akan berharga {amount} — jumlah terbanyak yang boleh dibeli dalam satu giliran.",
+    "howToReadTitle": "Cara membaca kartu",
+    "howToRead": [
+      "Cari nama korporasi pada kartu info pemegang saham — setiap korporasi masuk salah satu dari tiga kolom harga.",
+      "Lihat ke bawah pada kolom itu untuk menemukan baris yang cocok dengan jumlah petak bangunan yang dimiliki korporasi saat ini.",
+      "Baca ke samping pada baris itu untuk harga beli & jual per saham, serta bonus utama, kedua, dan ketiga."
+    ],
+    "table": {
+      "corporationSize": "Ukuran korporasi",
+      "buySell": "Beli & jual",
+      "primary": "Utama",
+      "secondary": "Kedua",
+      "tertiary": "Ketiga",
+      "perStock": "per saham",
+      "andOver": "& lebih",
+      "stockholderBonus": "bonus pemegang saham"
+    }
+  },
+  "twoPlayer": {
+    "kicker": "Varian",
+    "title": "Bermain dua orang",
+    "description": "Ikuti aturan permainan inti dengan satu perubahan: saat merger terjadi, baki bursa saham bersaing memperoleh bonus pemegang saham seperti investor ketiga.",
+    "rules": [
+      {
+        "title": "Baki adalah pemegang saham",
+        "body": "Saat menentukan bonus pemegang saham, anggap baki bursa saham sebagai pemegang saham. Untuk mengetahui berapa saham korporasi bubar yang dimiliki baki, ambil satu petak bangunan dari tumpukan tertutup. Jika 9F yang terambil, bursa saham memiliki sembilan saham. Jika 2B, berarti dua saham. Tidak masalah bila total sahamnya melebihi dua puluh lima."
+      },
+      {
+        "title": "Bayar hanya para pemain",
+        "body": "Bayarkan bonus kepada dua pemegang saham terbesar sesuai kartu info pemegang saham. Bonus yang seharusnya jatuh ke bursa saham tetap tinggal di bank bursa saham."
+      },
+      {
+        "title": "Kembalikan petaknya",
+        "body": "Kembalikan petak bangunan yang terambil secara tertutup ke tumpukan, lalu acak ulang petak bangunannya."
+      },
+      {
+        "title": "Baki bermain sampai akhir",
+        "body": "Di akhir permainan, bursa saham bersaing dengan cara yang sama untuk bonus di korporasi-korporasi aktif."
+      }
+    ],
+    "example": {
+      "title": "Contoh nyata — {corp} bubar dengan {size} petak",
+      "description": "Ambil satu petak bangunan untuk mengetahui isi baki. Petak {tile} yang terambil, jadi bursa saham memiliki sembilan saham — meski total melebihi dua puluh lima. Setelahnya, kembalikan petak secara tertutup dan acak ulang tumpukannya.",
+      "drawn": "Diambil dari tumpukan tertutup → baki memiliki",
+      "trayStocks": "9 saham",
+      "colShareholder": "Pemegang saham",
+      "colStock": "Saham {corp}",
+      "colRank": "Peringkat",
+      "colBonus": "Bonus",
+      "tray": "Baki bursa saham",
+      "note": "Bonus hanya jatuh ke dua pemegang saham terbesar. Di sini baki menjadi pemegang saham utama, jadi {trayBonus}-nya tetap tinggal di bank bursa saham; Liz menerima bonus kedua sebesar {secondary} dan Charlie bonus ketiga sebesar {tertiary}. Menjual saham {corp} ke bank dibayar {price} per saham.",
+      "rowLabel": "Baris yang dibaca"
+    },
+    "footerNote": "Di akhir permainan dua orang, bursa saham bersaing dengan cara yang sama untuk bonus di setiap korporasi aktif.",
+    "footerCta": "Lihat skor akhir"
+  },
+  "tips": {
+    "kicker": "Strategi",
+    "title": "Tips bursa saham",
+    "description": "Anda tidak harus menjadi pemegang saham mayoritas di setiap korporasi untuk menang. Berinvestasilah dengan bijak — tidak ada pinjaman, baik dari pemain maupun dari bank.",
+    "cta": "Harga saham",
+    "tipLabel": "Tip {index}",
+    "items": [
+      {
+        "title": "Diversifikasi",
+        "body": "Menerima bonus pemegang saham utama, kedua, dan ketiga adalah cara yang bagus untuk mengumpulkan uang."
+      },
+      {
+        "title": "Awasi korporasi kecil",
+        "body": "Perhatikan korporasi aktif yang masih kecil. Usahakan memiliki saham terbanyak atau terbanyak kedua di korporasi-korporasi itu."
+      },
+      {
+        "title": "Perhatikan tepi papan",
+        "body": "Anda mungkin tidak ingin membeli banyak saham korporasi yang berada di tepi papan atau jauh dari korporasi lain. Berinvestasilah pada korporasi yang lebih mungkin merger agar Anda bisa menerima bonus pemegang saham."
+      },
+      {
+        "title": "Beralih ke yang besar di akhir",
+        "body": "Menjelang akhir permainan, milikilah saham korporasi yang lebih besar — mereka paling mungkin bertahan sampai akhir, dan Anda akan menerima bonus pemegang saham untuk saham yang Anda pegang di sana."
+      },
+      {
+        "title": "Tukar naik setelah pengambilalihan",
+        "body": "Ketika korporasi kecil yang Anda pegang sahamnya diambil alih korporasi yang lebih besar, menukar saham bubar itu dengan saham korporasi besar bisa menguntungkan, karena korporasi itu mungkin bertahan sampai akhir permainan."
+      }
+    ],
+    "growth": {
+      "title": "Nilai satu saham saat korporasi tumbuh",
+      "description": "Harga per saham pada tiga momen dalam hidup sebuah korporasi: baru didirikan, tepat menjadi aman, dan ukuran akhir permainan.",
+      "tiles": "{count} petak"
+    },
+    "ctaCard": {
+      "title": "Terapkan langsung",
+      "body": "Buka meja permainan dan tunggu merger berikutnya."
+    }
+  },
+  "notFound": {
+    "title": "Ruang ini kosong",
+    "body": "Belum ada petak bangunan yang diletakkan di sini. Kembalilah ke papan dan coba ruang yang lain."
+  },
+  "corporations": {
+    "weave": {
+      "industry": "Mode",
+      "tagline": "Rumah mode baru yang berfokus pada desain tekstil."
+    },
+    "etch": {
+      "industry": "Komunikasi",
+      "tagline": "Agensi pemasaran yang menemukan dan menuturkan kisah merek Anda."
+    },
+    "spark": {
+      "industry": "Hiburan",
+      "tagline": "Studio film independen yang jago menemukan bakat baru."
+    },
+    "fern": {
+      "industry": "Kuliner",
+      "tagline": "Restoratur yang menggugah selera Anda dengan hidangan sehat dan tren."
+    },
+    "nest": {
+      "industry": "Properti",
+      "tagline": "Agen properti untuk hunian apa pun yang Anda impikan."
+    },
+    "bolt": {
+      "industry": "Energi",
+      "tagline": "Perusahaan energi yang memberi tendangan pada hidup."
+    },
+    "roam": {
+      "industry": "Perjalanan",
+      "tagline": "Grup perjalanan yang memberi Anda kebebasan menjelajah."
+    },
+    "spares": {
+      "Loom": "Mode",
+      "Vista": "Perjalanan",
+      "Muse": "Hiburan",
+      "Harvest": "Kuliner"
+    }
+  },
+  "auth": {
+    "loginTitle": "Masuk ke meja Anda",
+    "registerTitle": "Buat akun",
+    "loginSubtitle": "Masuk untuk melanjutkan permainan yang sedang berjalan.",
+    "registerSubtitle": "Satu akun untuk semua meja Acquire Anda.",
+    "loginCard": "Masuk dengan email",
+    "registerCard": "Daftar akun baru",
+    "credentialsOnly": "Autentikasi email + kata sandi. Kata sandi di-hash dengan bcrypt.",
+    "name": "Nama",
+    "email": "Email",
+    "password": "Kata sandi",
+    "confirmPassword": "Ulangi kata sandi",
+    "login": "Masuk",
+    "register": "Daftar",
+    "signOut": "Keluar",
+    "loggedIn": "Berhasil masuk.",
+    "registered": "Akun dibuat. Selamat bermain!",
+    "noAccount": "Belum punya akun?",
+    "haveAccount": "Sudah punya akun?",
+    "fieldErrors": {
+      "name": "Nama minimal 2 karakter.",
+      "email": "Masukkan alamat email yang valid.",
+      "password": "Kata sandi minimal 8 karakter.",
+      "confirmPassword": "Kedua kata sandi harus sama."
+    }
+  },
+  "games": {
+    "kicker": "Meja Anda",
+    "title": "Daftar permainan",
+    "description": "Semua meja tempat Anda punya kursi — lanjutkan yang sedang berjalan atau gabung dengan kode.",
+    "emptyTitle": "Belum ada meja",
+    "emptyBody": "Buat meja baru lalu bagikan kodenya, atau gabung ke meja teman.",
+    "joinTitle": "Gabung dengan kode",
+    "joinBody": "Minta kode enam karakter dari tuan rumah.",
+    "joinCodeLabel": "Kode gabung",
+    "join": "Gabung",
+    "joinedToast": "Berhasil gabung ke meja.",
+    "openLobby": "Buka ruang tunggu",
+    "openTable": "Buka meja",
+    "switchTable": "Ganti meja",
+    "host": "tuan rumah",
+    "meta": "Kode {code} · {players}/{seats} pemain · ronde {round}",
+    "status": {
+      "LOBBY": "Menunggu pemain",
+      "IN_PROGRESS": "Sedang berjalan",
+      "COMPLETED": "Selesai",
+      "ABANDONED": "Dibatalkan"
+    },
+    "metaLobby": "Kode {code} · {players}/{seats} pemain · menunggu mulai",
+    "abandon": "Bubarkan meja",
+    "abandonConfirm": "Bubarkan meja ini? Pemain lain tidak bisa melanjutkan.",
+    "abandonedToast": "Meja dibubarkan."
+  },
+  "lobby": {
+    "kicker": "Ruang tunggu",
+    "description": "Bagikan kode gabung, tunggu kursi terisi, lalu tuan rumah membagikan petak.",
+    "seats": "{filled} dari {total} kursi terisi",
+    "waitingForPlayers": "Menunggu {count} pemain lagi.",
+    "tableFull": "Semua kursi terisi — siap dibagikan.",
+    "emptySeat": "Kursi kosong",
+    "seatNumber": "Kursi {seat}",
+    "you": "Anda",
+    "start": "Bagikan & mulai permainan",
+    "startedToast": "Petak dibagikan. Permainan dimulai!",
+    "waitingForHost": "Menunggu tuan rumah memulai permainan.",
+    "inviteTitle": "Kode gabung",
+    "inviteBody": "Pemain lain memasukkan kode ini di halaman Daftar permainan.",
+    "copyCode": "Salin kode",
+    "codeCopied": "Kode disalin.",
+    "codeCopyFailed": "Gagal menyalin kode.",
+    "houseRules": "Aturan meja"
+  },
+  "errors": {
+    "unauthorized": "Anda harus masuk terlebih dahulu.",
+    "forbidden": "Anda tidak berhak melakukan itu.",
+    "notFound": "Data tidak ditemukan.",
+    "validation": "Ada input yang tidak valid.",
+    "internal": "Terjadi kesalahan di server. Coba lagi.",
+    "badCredentials": "Email atau kata sandi salah.",
+    "emailTaken": "Email itu sudah terdaftar.",
+    "passwordMismatch": "Kedua kata sandi harus sama.",
+    "signInAfterRegister": "Akun dibuat, tetapi gagal masuk otomatis. Coba masuk manual.",
+    "userNotFound": "Akun tidak ditemukan.",
+    "gameNotFound": "Meja tidak ditemukan.",
+    "gameAlreadyStarted": "Permainan sudah dimulai.",
+    "gameNotRunning": "Permainan belum berjalan.",
+    "gameCompleted": "Permainan sudah selesai.",
+    "gameFull": "Semua kursi sudah terisi.",
+    "needTwoPlayers": "Perlu minimal dua pemain untuk mulai.",
+    "hostOnly": "Hanya tuan rumah yang boleh melakukan itu.",
+    "notAtThisTable": "Anda tidak punya kursi di meja ini.",
+    "notYourTurn": "Bukan giliran Anda.",
+    "noOpenTurn": "Tidak ada giliran yang sedang terbuka.",
+    "wrongPhase": "Langkah itu tidak bisa dilakukan sekarang.",
+    "tileNotFound": "Petak itu tidak ada di meja ini.",
+    "tileNotInHand": "Petak itu tidak ada di rak Anda.",
+    "tileNotPlaced": "Petak itu belum diletakkan di papan.",
+    "tileIsPlayable": "Petak {tile} masih bisa dimainkan.",
+    "spaceOccupied": "Ruang itu sudah terisi.",
+    "mergesTwoSafeCorps": "Petak itu akan menggabungkan dua korporasi aman — tidak boleh.",
+    "noHeadquartersLeft": "Ketujuh gedung kantor pusat sudah bermain.",
+    "corporationAlreadyActive": "Korporasi itu sudah aktif.",
+    "corporationNotActive": "Korporasi itu belum didirikan.",
+    "hqTileNotInGroup": "Kantor pusat harus diletakkan di petak yang baru terinkorporasi.",
+    "notEnoughStockInTray": "Saham di baki tidak cukup ({available} tersisa).",
+    "notEnoughMoney": "Uang Anda tidak cukup.",
+    "tooManyStocks": "Maksimal tiga saham per giliran.",
+    "priceUnavailable": "Harga saham tidak tersedia.",
+    "joinCodeUnavailable": "Gagal membuat kode gabung. Coba lagi.",
+    "invalidCode": "Kode gabung harus enam karakter.",
+    "invalidTile": "Kode petak tidak valid.",
+    "pageTitle": "Ada yang bermasalah",
+    "pageBody": "Kami tidak bisa memuat meja ini. Coba lagi atau kembali ke daftar permainan.",
+    "retry": "Coba lagi",
+    "noPendingMerger": "Tidak ada merger yang menunggu.",
+    "wrongMergerStep": "Langkah merger itu tidak bisa dilakukan sekarang.",
+    "mergemakerOnly": "Hanya pemicu merger yang boleh melakukan itu.",
+    "notAMergingCorporation": "Korporasi itu tidak ikut dalam merger ini.",
+    "noSurvivorChosen": "Korporasi yang bertahan belum dipilih.",
+    "defunctNotFound": "Korporasi bubar itu tidak ditemukan.",
+    "defunctAlreadyResolved": "Korporasi itu sudah selesai diproses.",
+    "resolveLargestFirst": "Selesaikan korporasi terbesar lebih dulu.",
+    "notYourDisposalTurn": "Belum giliran Anda melepas saham.",
+    "disposalMustCoverAllShares": "Bagi habis {shares} saham Anda antara simpan, jual, dan tukar.",
+    "tradeInPairs": "Penukaran dilakukan berpasangan (dua saham jadi satu).",
+    "resolveMergerFirst": "Selesaikan merger dulu sebelum mengakhiri permainan.",
+    "cannotEndYet": "Syarat mengakhiri permainan belum terpenuhi.",
+    "noResultYet": "Permainan ini belum dihitung skornya."
+  }
+}

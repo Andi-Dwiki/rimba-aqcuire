@@ -1,0 +1,1161 @@
+{
+  "common": {
+    "language": {
+      "label": "Language"
+    },
+    "theme": {
+      "toggle": "Toggle colour theme"
+    },
+    "menu": {
+      "open": "Open menu"
+    },
+    "actions": {
+      "setUpGame": "Set up a game",
+      "newGame": "New game",
+      "readRules": "Read the rules",
+      "allRules": "All rules",
+      "gameTable": "Game table",
+      "backToTable": "Back to the table",
+      "resumeTable": "Resume table",
+      "howToPlay": "How to play",
+      "openTable": "Open the game table",
+      "back": "Back",
+      "continue": "Continue",
+      "cancel": "Cancel",
+      "clear": "Clear",
+      "backHome": "Back home"
+    },
+    "ranks": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "tertiary": "Tertiary"
+    },
+    "labels": {
+      "tier": "Tier {tier}",
+      "tierShort": "T{tier}",
+      "safe": "safe",
+      "notFounded": "not founded",
+      "mergemaker": "mergemaker",
+      "banker": "banker",
+      "turn": "turn",
+      "tied": "tied",
+      "hidden": "hidden",
+      "spare": "spare",
+      "played": "played",
+      "tiles": "{count} tiles",
+      "stocksLeft": "{count} left",
+      "stockCards": "{count} stock cards",
+      "inTray": "{count} in tray",
+      "stockCount": "{count} stock"
+    },
+    "time": {
+      "justNow": "just now",
+      "minutesAgo": "{count} min ago",
+      "hoursAgo": "{count} h ago",
+      "daysAgo": "{count} d ago"
+    }
+  },
+  "nav": {
+    "brandTagline": "Saxon City",
+    "items": {
+      "home": "Home",
+      "newGame": "New game",
+      "gameTable": "Game table",
+      "merger": "Merger",
+      "end": "Final scoring",
+      "rules": "Rules",
+      "infoCard": "Info card",
+      "tips": "Tips",
+      "games": "Games"
+    }
+  },
+  "footer": {
+    "blurb": "The tile-laying stock market game for 2 to 6 players, ages 12 and up. Create a table, share the code, and play together.",
+    "play": {
+      "title": "Play",
+      "setup": "Set up a game",
+      "table": "Game table",
+      "end": "Final scoring"
+    },
+    "reference": {
+      "title": "Reference",
+      "rules": "Full rules",
+      "infoCard": "Stockholder info card",
+      "twoPlayer": "Two-player game"
+    },
+    "strategy": {
+      "title": "Strategy",
+      "tips": "Stock market tips",
+      "ending": "Ending the game"
+    },
+    "legal": "C0096 · Ages 12+ · 2 to 6 players. The rules run on the server and your tables are saved to the database."
+  },
+  "home": {
+    "badge": "2 – 6 players · Ages 12+ · C0096",
+    "titleBefore": "Invest in what will surely be",
+    "titleHighlight": "the super city",
+    "titleAfter": "of our time.",
+    "lede": "Saxon City is buzzing with promising start-ups in entertainment, fashion, communications, energy, real estate, food and travel. Make your fortune by founding corporations, buying the right stock at the right time, and merging your way to the largest pile of money at the table.",
+    "stats": {
+      "tiles": "100 building tiles",
+      "corps": "7 corporations in play",
+      "money": "$6,000 starting money"
+    },
+    "preview": {
+      "title": "Saxon City, round {round}",
+      "subtitle": "Five corporations active · Roam is already safe",
+      "tilesLeft": "{count} tiles left",
+      "notFounded": "{corps} not founded",
+      "subtitleLive": "{count} corporations active at this table",
+      "empty": "No table to show yet"
+    },
+    "flow": {
+      "kicker": "A turn, three steps",
+      "heading": "Place, buy, draw — then pass to the left.",
+      "place": {
+        "title": "Place a building tile",
+        "body": "Found a corporation, grow one, trigger a merger — or simply place a building and let nothing happen."
+      },
+      "buy": {
+        "title": "Buy up to three stocks",
+        "body": "Prices rise with a corporation's name and size. Read them straight off the stockholder info card."
+      },
+      "draw": {
+        "title": "Draw a building tile",
+        "body": "Refill to six tiles, and set aside any tile that would merge two safe corporations."
+      }
+    },
+    "corps": {
+      "kicker": "The seven corporations",
+      "heading": "Seven headquarters, eleven banners.",
+      "cta": "See stock prices",
+      "boxTitle": "In the box"
+    },
+    "entry": {
+      "kicker": "Every screen",
+      "heading": "Jump straight to a table state.",
+      "setup": {
+        "title": "Set up a game",
+        "body": "Seat 2 to 6 players, pick a banker, deal $6,000 each and draw for first turn."
+      },
+      "game": {
+        "title": "The game table",
+        "body": "The 10 × 10 gameboard, your tile rack, the stock market tray and every player's holdings."
+      },
+      "merger": {
+        "title": "Resolve a merger",
+        "body": "Rank the stockholders, pay the bonuses, then keep, sell or trade the defunct stock."
+      },
+      "end": {
+        "title": "Final scoring",
+        "body": "Pay out every active corporation, sell all stock back to the bank and crown the winner."
+      },
+      "rules": {
+        "title": "Rules reference",
+        "body": "Game terms, the three steps of a turn, mergers, tie-breaking and the end of the game."
+      },
+      "tips": {
+        "title": "Stock market tips",
+        "body": "Where to invest, which corporations to watch and when to trade defunct stock up."
+      }
+    }
+  },
+  "setup": {
+    "kicker": "Setup",
+    "title": "Set up a game of Acquire",
+    "description": "Four short steps: seat the players, agree on how open the table is, draw for the first turn, then deal six building tiles each. Nothing here is saved — it's a prototype.",
+    "steps": {
+      "players": {
+        "title": "Players",
+        "hint": "Seat 2 to 6 investors"
+      },
+      "house": {
+        "title": "House rules",
+        "hint": "Open or secret holdings"
+      },
+      "first": {
+        "title": "First turn",
+        "hint": "Draw for the closest tile to 1A"
+      },
+      "deal": {
+        "title": "Create table",
+        "hint": "Share the join code"
+      }
+    },
+    "players": {
+      "title": "Who is playing?",
+      "description": "Acquire seats 2 to 6 players. Play moves to the left of whoever goes first.",
+      "countLabel": "Number of players",
+      "twoPlayerTitle": "Two-player game.",
+      "twoPlayerBody": "The stock market tray counts as a stockholder during mergers.",
+      "twoPlayerLink": "See the variant rules",
+      "namesLabel": "Names & banker",
+      "namesHint": "The banker passes out stock and handles all money exchanges.",
+      "namePlaceholder": "Player {index}",
+      "nameAria": "Name of player {index}",
+      "bankerButton": "Banker",
+      "nameRequired": "Every seat needs a name before you continue.",
+      "descriptionLive": "Name your table and choose how many seats must be filled before the game starts.",
+      "tableName": "Table name",
+      "tableNamePlaceholder": "e.g. Friday night in Saxon City",
+      "tableNameRequired": "A table name needs at least 2 characters.",
+      "yourName": "Your name at this table",
+      "yourNamePlaceholder": "Leave empty to use your account name",
+      "seatsHint": "The game can start once {count} seats are filled."
+    },
+    "house": {
+      "title": "Open table or secret holdings?",
+      "description": "Decide as a group whether money and stock are displayed. The game becomes more challenging when they are hidden, because players must remember what everyone has bought.",
+      "open": {
+        "title": "Display everything",
+        "body": "Recommended for a first game — stock and money stay visible to the whole table."
+      },
+      "secret": {
+        "title": "Keep it secret",
+        "body": "Harder — you must track opponents' purchases from memory."
+      },
+      "trayNote": "Either way, any player may ask at any time how many stocks remain in the stock market tray for a given corporation.",
+      "firstTimeTitle": "First time you play",
+      "firstTimeDescription": "Three one-off jobs before the first game."
+    },
+    "first": {
+      "title": "Who goes first?",
+      "description": "Each player draws a tile and plays it faceup on its matching space. Whoever plays the tile closest to 1A goes first — 9A is closer to 1A than 1B is. The tiles stay on the board.",
+      "emptyTitle": "No tiles drawn yet",
+      "emptyBody": "The 100 building tiles are still facedown beside the board.",
+      "drawButton": "Draw one tile each",
+      "closest": "Closest to 1A — goes first",
+      "distance": "Distance {value}",
+      "firstBadge": "1st",
+      "boardNote": "These tiles stay faceup. If any of them are adjacent they are still unincorporated until another tile joins them.",
+      "drawAgain": "Draw again",
+      "playerFallback": "Player {index}"
+    },
+    "deal": {
+      "title": "Deal and begin",
+      "description": "Each player draws {count} building tiles and stands them up so no one else can see them.",
+      "playerLine": "{money} · {tiles} tiles · 1 info card",
+      "summaryPlayers": "Players",
+      "summaryBanker": "Banker",
+      "summaryHoldings": "Holdings",
+      "holdingsOpen": "Displayed",
+      "holdingsSecret": "Secret",
+      "start": "Start the game",
+      "startToast": "The table is set. Good luck!",
+      "descriptionLive": "Once everyone has joined, the host deals {count} building tiles each.",
+      "create": "Create table & get a code",
+      "createdToast": "Table created. Join code: {code}",
+      "lobbyNote": "You'll land in the lobby, where you can share the join code with the other players.",
+      "unnamed": "(unnamed)"
+    },
+    "aside": {
+      "moneyTitle": "Starting money",
+      "billLine": "{count} × {denomination}",
+      "perPlayer": "Per player",
+      "checklistTitle": "Setup checklist",
+      "checklistDescription": "Every game, before the first turn."
+    },
+    "firstTimeSteps": [
+      {
+        "title": "Unwrap the box",
+        "body": "Remove all game components from the shrink-wrap, and discard the waste."
+      },
+      {
+        "title": "Punch out the info cards",
+        "body": "Carefully punch out the six information cards, and discard the waste."
+      },
+      {
+        "title": "Fit the banners",
+        "body": "Remove the 11 corporation banners from the runner and insert them into the headquarters buildings, matching the numbers on the runner to the numbered image."
+      }
+    ],
+    "setupSteps": [
+      {
+        "title": "Place the gameboard",
+        "body": "Put the gameboard in the center of all players."
+      },
+      {
+        "title": "Stack the building tiles",
+        "body": "Place the 100 building tiles facedown next to the gameboard."
+      },
+      {
+        "title": "Choose a banker",
+        "body": "The banker hands out stock and handles all money exchanges, and loads the seven headquarters buildings and the stock cards into the stock market tray, separated by colour."
+      },
+      {
+        "title": "Deal the starting money",
+        "body": "Each player receives four $1,000 bills, three $500 bills and five $100 bills — $6,000 in total."
+      },
+      {
+        "title": "Bank the rest",
+        "body": "Separate the remaining bills by denomination into four piles next to the stock market tray."
+      },
+      {
+        "title": "Hand out info cards",
+        "body": "Every player takes one info card and keeps it in front of them."
+      }
+    ],
+    "descriptionLive": "Three short steps: name the table, agree the house rules, then share the join code with the other players."
+  },
+  "game": {
+    "kicker": "Round {round} · play moves to the left",
+    "title": "{name}'s turn",
+    "description": "Place a building tile, buy up to three stocks, then draw a replacement tile. This table lives on the server — the other players see every move.",
+    "preview": {
+      "live": "In play",
+      "empty": "Empty",
+      "loading": "Loading"
+    },
+    "holdings": {
+      "open": "Open table",
+      "secret": "Secret"
+    },
+    "board": {
+      "title": "Saxon City",
+      "subtitle": "10 × 10 spaces · {count} building tiles facedown",
+      "legendUnincorporated": "Unincorporated",
+      "legendEmpty": "Empty space",
+      "legendHq": "Headquarters",
+      "clickHint": "Click {tile} on the board to place it",
+      "space": {
+        "empty": "{tile} — empty space",
+        "inHand": "{tile} — in your hand, click to place",
+        "unincorporated": "{tile} — unincorporated building tile",
+        "corp": "{tile} — {corp}",
+        "corpSized": "{tile} — {corp} ({count} tiles)",
+        "hqSuffix": " · headquarters"
+      }
+    },
+    "turn": {
+      "title": "Your turn, {name}",
+      "subtitle": "Six tiles stand up in front of you — nobody else can see them.",
+      "reset": "Reset turn",
+      "resetToastTitle": "Turn reset",
+      "resetToastBody": "Back to step 1 — place a building tile.",
+      "rackLabel": "Your building tiles",
+      "checkUnplayable": "Check unplayable",
+      "buy": "Buy stocks",
+      "skipBuy": "Skip buying",
+      "skipBuyToast": "No stock bought this turn",
+      "draw": "Draw a tile",
+      "drawToastTitle": "Drew a building tile",
+      "drawToastBody": "Play passes to the left.",
+      "mergerScreen": "Merger screen",
+      "endGame": "End game",
+      "placedToast": "Placed {tile}",
+      "foundedToastTitle": "{corp} founded",
+      "foundedToastBody": "You received the founder's bonus stock.",
+      "boughtToastTitle": "Bought {count} stock",
+      "boughtToastBody": "Paid {amount} to the bank.",
+      "setAsideToastTitle": "Tiles set aside",
+      "setAsideToastBody": "Two replacements drawn from the facedown pile.",
+      "refresh": "Refresh",
+      "waiting": "Waiting for {name} to finish their turn.",
+      "setAsideList": "Set aside, out of play: {tiles}",
+      "mergerToast": "Merger triggered",
+      "mergerToastBody": "Resolve the merger before continuing your turn."
+    },
+    "steps": {
+      "place": {
+        "title": "Place a building tile",
+        "hint": "Choose a tile from your rack"
+      },
+      "buy": {
+        "title": "Buy stocks",
+        "count": "{count} of 3 bought"
+      },
+      "draw": {
+        "title": "Draw a building tile",
+        "hint": "Refill your rack to six"
+      }
+    },
+    "hints": {
+      "grow": "Grows {corp} to {size} tiles",
+      "nothing": "No adjacent tiles — nothing happens",
+      "found": "Founds a corporation with {tile}",
+      "effect": {
+        "found": "Founds",
+        "grow": "Grows",
+        "merge": "Merges",
+        "nothing": "Nothing",
+        "unplayable": "Unplayable"
+      },
+      "illegal": "Cannot be played right now"
+    },
+    "players": {
+      "title": "Players",
+      "openNote": "Money and stock are displayed this game.",
+      "secretNote": "Holdings are secret — track them yourself.",
+      "holdingsHidden": "holdings hidden",
+      "noStock": "No stock cards yet",
+      "broke": "Out of money — may still place and draw tiles, but cannot buy stock until a bonus is paid."
+    },
+    "bank": {
+      "paysBonuses": "Bank pays all bonuses",
+      "tilesFacedown": "{count} tiles facedown",
+      "hqAvailable": "{count} headquarters available"
+    },
+    "market": {
+      "title": "Stock market tray",
+      "description": "Price per stock at the corporation's current size.",
+      "sizeTier": "{count} tiles · tier {tier}",
+      "industryTier": "{industry} · tier {tier}",
+      "inTray": "in tray"
+    },
+    "activity": {
+      "title": "Activity",
+      "emptyTitle": "Nothing has happened yet",
+      "emptyBody": "Tile placements, foundings, purchases and bonus payouts will appear here as the game unfolds."
+    },
+    "log": {
+      "drewTile": "drew a building tile",
+      "outOfMoney": "is out of money",
+      "outOfMoneyDetail": "Cannot buy stock until a bonus is paid or defunct stock is sold.",
+      "placedTile": "placed {tile}",
+      "fernGrew": "Fern grew to {size} tiles.",
+      "boughtEtchRoam": "bought 2 Etch, 1 Roam",
+      "paidBank": "Paid {amount} to the bank.",
+      "foundedAt": "founded {corp} at {tile}",
+      "founderBonus": "Received the founder's bonus stock.",
+      "receivedPrimary": "received the primary stockholder bonus",
+      "receivedPrimaryDetail": "{amount} — Nest was defunct at {size} tiles.",
+      "merged": "merged {defunct} into {survivor}",
+      "mergedDetail": "{corp} is now safe with 10+ tiles.",
+      "playerJoined": "joined the table",
+      "gameStarted": "The game began — {name} goes first",
+      "gameStartedDetail": "Tile {tile} was closest to 1A.",
+      "grewCorp": "grew {corp} to {size} tiles",
+      "mergerTriggered": "triggered a merger with {tile}",
+      "boughtStocks": "bought {summary}",
+      "noFounderBonus": "That corporation's stock is gone — no founder's bonus.",
+      "setAsideTiles": "set aside {count} unplayable tile(s)",
+      "setAsideDetail": "{count} replacement(s) drawn.",
+      "bagEmpty": "the facedown pile is empty",
+      "survivorChosen": "chose {corp} to survive",
+      "bonusPRIMARY": "received the primary {corp} stockholder bonus",
+      "bonusSECONDARY": "received the secondary {corp} stockholder bonus",
+      "bonusTERTIARY": "received the tertiary {corp} stockholder bonus",
+      "bonusAmount": "{amount} paid by the bank.",
+      "disposedStock": "disposed of their defunct {corp} stock",
+      "disposedDetail": "Kept {keep} · sold {sell} ({amount}) · traded for {trade}.",
+      "mergerComplete": "Merger complete — {corp} is now {size} tiles",
+      "gameEnded": "{name} announced the end of the game",
+      "gameEndedDetail": "{winner} wins with {amount}."
+    },
+    "inspector": {
+      "openDescription": "Stock is valued at each corporation's current board price. Stock in active corporations cannot be sold mid-game.",
+      "secretDescription": "Holdings are secret this game — this panel is for the prototype only.",
+      "noStock": "No stock cards yet.",
+      "cash": "Cash",
+      "stockValue": "Stock value"
+    },
+    "unplayableReason": "Would merge {a} ({aSize} tiles) and {b} ({bSize} tiles) — both safe.",
+    "found": {
+      "title": "You founded a corporation",
+      "description": "Choose a headquarters building from the stock market tray and place it on any of the newly incorporated tiles. Then take your founder's bonus stock.",
+      "availableLabel": "Available headquarters",
+      "corpTrayLine": "{industry} · {count} stock in tray",
+      "noneLeft": "All seven headquarters buildings are in play — you may not found an eighth corporation.",
+      "placeLabel": "Place the headquarters on",
+      "bonusTitle": "Founder's bonus.",
+      "bonusBody": "You receive one free stock card in {corp} as soon as it is founded. If every stock card for that corporation has already been handed out, no bonus is given.",
+      "bonusCorpFallback": "the new corporation",
+      "confirm": "Found {corp}",
+      "confirmFallback": "corporation"
+    },
+    "buy": {
+      "title": "Buy stocks",
+      "description": "You may buy up to three stocks in any active corporations — or none at all. Prices come from the corporation's name and current size.",
+      "rowLine": "{count} tiles · {price} each · {tray}",
+      "soldOut": "sold out",
+      "inTray": "{count} in tray",
+      "addAria": "Add one {corp} stock",
+      "removeAria": "Remove one {corp} stock",
+      "selected": "Stocks selected",
+      "selectedValue": "{count} of {max}",
+      "payable": "Payable to the bank",
+      "yourMoney": "Your money",
+      "overdrawn": "Not enough money. No loans are allowed — from players or the bank.",
+      "buyNothing": "Buy nothing",
+      "pay": "Pay"
+    },
+    "unplayable": {
+      "title": "Unplayable building tiles",
+      "description": "A tile is unplayable when it would merge a safe corporation and make it defunct. Set them aside faceup, out of play, then draw the same number of replacements.",
+      "emptyTitle": "Every tile in your rack is playable",
+      "emptyBody": "Nothing to discard this turn.",
+      "note": "Tiles that would form an eighth corporation are not unplayable — hold on to them until a headquarters building frees up.",
+      "keep": "Keep them for now",
+      "setAside": "Set aside & draw {count}"
+    },
+    "endGame": {
+      "title": "Announce the end of the game?",
+      "description": "You may announce the end of the game when either condition below is met — but you never have to. Keep playing if growing your corporations pays better. After announcing, you may finish your turn.",
+      "condAllSafe": "Every active corporation is safe ({size}+ tiles)",
+      "condLargest": "One active corporation has {size}+ tiles — currently {current}",
+      "keepPlaying": "Keep playing",
+      "announce": "Announce & score",
+      "notMet": "Neither condition met",
+      "announcedToast": "Game over. The scores are in.",
+      "notYourTurn": "Only the player whose turn it is"
+    },
+    "empty": {
+      "title": "No game on the table",
+      "body": "The gameboard is bare, the 100 building tiles are still facedown, and all seven headquarters buildings are in the stock market tray. Set up a game to start founding corporations in Saxon City."
+    },
+    "waitingTitle": "{name}'s turn",
+    "joinCode": "Code {code}",
+    "mergerBanner": {
+      "title": "A merger is waiting",
+      "body": "Stockholder bonuses must be paid before play continues."
+    }
+  },
+  "merger": {
+    "kicker": "Merger in progress",
+    "title": "{defunct} merges into {survivor}",
+    "description": "{name} placed {tile}, connecting two corporations. The smaller one becomes defunct and its building tiles join the survivor.",
+    "stepOne": "1 · Stockholder bonuses",
+    "stepTwo": "2 · Keep, sell or trade",
+    "bonus": {
+      "title": "Determine who gets a bonus",
+      "description": "Every player reveals exactly how much stock they own in {corp}. The merging tile {tile} does not count toward either corporation's size.",
+      "colPlayer": "Player",
+      "colStock": "{corp} stock",
+      "colRank": "Rank",
+      "colBonus": "Bonus",
+      "noStock": "No stock in {corp} — no bonus",
+      "paidOut": "Paid out by the banker",
+      "infoCardLabel": "Reading the info card · {corp} at {size} tiles",
+      "continue": "Bonuses paid — continue",
+      "holdingsLabel": "Holdings:",
+      "nobodyHolds": "Nobody holds {corp} stock — no bonus is paid.",
+      "pay": "Pay the bonuses",
+      "paidToast": "Stockholder bonuses paid.",
+      "waiting": "Waiting for {name} to pay the bonuses."
+    },
+    "disposal": {
+      "title": "Keep, sell or trade {corp} stock",
+      "description": "Starting with the mergemaker and moving clockwise, every player holding defunct stock decides what to do with it. Selling pays {price} per stock; trading gives one {survivor} stock for every two {defunct} stocks.",
+      "noStock": "{name} holds no {corp} stock — nothing to do.",
+      "mergemakerNote": "mergemaker — goes first",
+      "playerLine": "{count} defunct stock · {amount} bonus received",
+      "keepLabel": "Keep",
+      "keepHint": "{corp} may be founded again later",
+      "sellLabel": "Sell",
+      "sellHint": "{price} each to the bank",
+      "tradeLabel": "Trade",
+      "tradeHint": "2 → 1 {corp}",
+      "moreAria": "More to {option}",
+      "lessAria": "Fewer to {option}",
+      "cashFromSale": "Cash from sale:",
+      "stockReceived": "{corp} stock received:",
+      "oddLeft": "One stock left over — trades happen in pairs.",
+      "complete": "Complete the merger",
+      "completeToastTitle": "Merger complete",
+      "completeToastBody": "{corp} now has {size} building tiles.",
+      "done": "Done — kept {keep}, sold {sell}, traded for {trade}.",
+      "doneToast": "Your decision was recorded.",
+      "confirm": "Confirm",
+      "waitingFor": "Waiting for {name} to decide.",
+      "queued": "Waiting their turn."
+    },
+    "board": {
+      "title": "The board right now",
+      "subtitle": "{tile} is adjacent to tiles in both corporations."
+    },
+    "summary": {
+      "title": "Merger summary",
+      "survives": "{corp} survives",
+      "survivesBody": "{from} tiles → {to} after absorbing {defunct} and the merging tile. No payouts for stock in the survivor, but its price is now {price} per stock.",
+      "defunct": "{corp} becomes defunct",
+      "defunctBody": "{size} tiles. Its headquarters building returns to the stock market tray and may found a new corporation later.",
+      "noteTies": "Ties for a bonus are split and rounded up to the nearest hundred.",
+      "noteSafe": "A corporation of ten or more tiles is safe and can never become defunct. Two safe corporations cannot merge.",
+      "noteMulti": "When three or more corporations merge, the largest survives and the rest are resolved one at a time, largest first.",
+      "survivesLive": "Now {size} tiles · {price} per stock · {left} left in the tray.",
+      "resolved": "(resolved)"
+    },
+    "tieExamples": [
+      {
+        "title": "A tie for primary stockholder",
+        "holdings": "Liz 3 · Charlie 3 · Courtney 1",
+        "rule": "Add primary + secondary, divide by two, round up to the nearest hundred.",
+        "math": "($7,000 + $5,000) ÷ 2 = $6,000 each",
+        "outcome": "Liz and Charlie take $6,000 each. Courtney becomes the secondary stockholder and takes the tertiary bonus of $3,500."
+      },
+      {
+        "title": "A tie for secondary stockholder",
+        "holdings": "Liz 3 · Charlie 2 · Courtney 2",
+        "rule": "Add secondary + tertiary, divide by two, round up.",
+        "math": "($5,000 + $3,500) ÷ 2 = $4,250 → $4,300 each",
+        "outcome": "Liz takes the primary bonus of $7,000. Charlie and Courtney take $4,300 each. Nobody else receives a tertiary bonus."
+      },
+      {
+        "title": "A tie for tertiary stockholder",
+        "holdings": "Liz 4 · Charlie 3 · Courtney 1 · Amanda 1",
+        "rule": "The tied players split the tertiary bonus, rounding up.",
+        "math": "$3,500 ÷ 2 = $1,750 → $1,800 each",
+        "outcome": "Liz takes $7,000, Charlie takes $5,000, and Courtney and Amanda take $1,800 each."
+      },
+      {
+        "title": "A single stockholder",
+        "holdings": "Liz 4 · everyone else 0",
+        "rule": "One stockholder collects both the primary and the tertiary bonus.",
+        "math": "$7,000 + $3,500 = $10,500",
+        "outcome": "Liz takes $10,500. No secondary bonus is paid."
+      }
+    ],
+    "titleUnresolved": "A merger is waiting",
+    "survivor": {
+      "title": "Choose the surviving corporation",
+      "description": "Both corporations are the same size, so the mergemaker decides which one survives.",
+      "chosen": "{corp} was chosen to survive.",
+      "waiting": "Waiting for {name} to choose the survivor."
+    }
+  },
+  "end": {
+    "kicker": "Round {round} · announced by {name}",
+    "title": "The game is over",
+    "trigger": "Roam reached {size} building tiles — 38 or more ends the game.",
+    "winnerLabel": "Winner",
+    "winnerBreakdown": "Cash {cash} + bonuses {bonus} + stock sales {sales}",
+    "finalTotal": "Final total",
+    "step1": {
+      "title": "1 · Pay out every active corporation",
+      "description": "Primary, secondary and tertiary stockholder bonuses are paid for all four surviving corporations, exactly as they would be after a merger.",
+      "corpLine": "{size} tiles · {price}/stock",
+      "noneActive": "No corporation was active when the game ended."
+    },
+    "step2": {
+      "title": "2 · Sell all stock back to the bank",
+      "description": "Every stock is sold at the price set by its corporation's name and final size. Stock in a corporation that is no longer on the board is worth nothing.",
+      "colPlayer": "Player",
+      "colSaleValue": "Sale value",
+      "pricePerStock": "Price per stock",
+      "worthless": "Worth nothing — no longer on the board:"
+    },
+    "step3": {
+      "title": "3 · Add up the money",
+      "description": "The player with the most money wins.",
+      "breakdown": "cash {cash} · bonuses {bonus} · stock {sales}"
+    },
+    "board": {
+      "title": "Final board",
+      "subtitle": "Four safe corporations · 82 of 100 building tiles played.",
+      "subtitleLive": "{count} active corporations · {played} tiles on the board."
+    },
+    "how": {
+      "title": "How the game ended",
+      "body1": "A player may announce the end of the game when every active corporation is safe, or when one corporation reaches thirty-eight or more building tiles. Announcing is optional — {name} could have kept playing to grow their holdings.",
+      "body2": "After the announcement the player finishes their turn, then bonuses are paid, all stock is sold and the money is counted."
+    },
+    "triggerAllSafe": "Every active corporation is safe — the game may be ended."
+  },
+  "rules": {
+    "kicker": "Rules reference",
+    "title": "How to play Acquire",
+    "description": "The player with the most money at the end of the game wins. You make money by forming corporations, buying the right stock at the right time, and by merging and expanding corporations in which you own stock.",
+    "tocTitle": "On this page",
+    "quick": {
+      "infoCard": "Stockholder info card",
+      "twoPlayer": "Two-player variant",
+      "tips": "Stock market tips"
+    },
+    "cta": {
+      "title": "Ready to play?",
+      "body": "Seat 2 to 6 players and deal $6,000 each."
+    },
+    "openInfoCard": "Open the info card",
+    "contents": {
+      "kicker": "In the box",
+      "title": "Game contents",
+      "corpsTitle": "Corporations & banners",
+      "corpsDescription": "Seven headquarters buildings take the field; four banners stay spare.",
+      "items": {
+        "gameboard": "Gameboard",
+        "buildingTiles": "Building tiles",
+        "hq": "Headquarters buildings",
+        "banners": "Corporation banners",
+        "tray": "Stock market tray",
+        "stockCards": "Stock cards",
+        "infoCards": "Info cards",
+        "moneyPack": "Money pack"
+      }
+    },
+    "terms": {
+      "kicker": "Vocabulary",
+      "title": "Game terms",
+      "filterPlaceholder": "Filter terms — try “safe” or “merger”",
+      "emptyTitle": "No terms match “{query}”",
+      "emptyBody": "Try “corporation”, “stockholder” or “tile”.",
+      "items": [
+        {
+          "term": "Connected building tiles",
+          "definition": "Two or more building tiles that are adjacent, not diagonal, to each other are considered connected."
+        },
+        {
+          "term": "Unincorporated building tile",
+          "definition": "A building tile that is not adjacent to another building tile, and/or a tile that is part of a group of connected tiles in which none has a headquarters building on it."
+        },
+        {
+          "term": "Corporation",
+          "definition": "Two or more connected building tiles with a headquarters building on one of them. Tiles in a corporation are incorporated."
+        },
+        {
+          "term": "Active corporation",
+          "definition": "A corporation that is on the gameboard is considered active."
+        },
+        {
+          "term": "Safe corporation",
+          "definition": "A corporation of ten or more building tiles. A safe corporation can never become defunct."
+        },
+        {
+          "term": "Defunct corporation",
+          "definition": "A corporation dissolves and becomes defunct when it merges with a larger corporation."
+        },
+        {
+          "term": "Corporation founder",
+          "definition": "The player who creates a corporation by joining two or more building tiles and placing a headquarters building on one of them."
+        },
+        {
+          "term": "Founder's bonus stock",
+          "definition": "The founder of a corporation is given one free stock card for that corporation as soon as they found it."
+        },
+        {
+          "term": "Primary, secondary and tertiary stockholders",
+          "definition": "The players who own the most, second-most and third-most stock in a corporation."
+        },
+        {
+          "term": "Stockholder bonuses",
+          "definition": "Money handed out to a defunct corporation's stockholders when corporations merge, and again to every active corporation's stockholders at the end of the game."
+        },
+        {
+          "term": "Merger",
+          "definition": "When a player places a building tile that connects two or more corporations, a merger occurs."
+        },
+        {
+          "term": "Mergemaker",
+          "definition": "The player who places the building tile that connects two or more corporations."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "how-to-win",
+        "kicker": "The goal",
+        "title": "How to win",
+        "blocks": [
+          {
+            "body": "The player with the most money at the end of the game wins. You make money by forming corporations, buying the right stock at the right time, and by merging and expanding corporations in which you own stock."
+          },
+          {
+            "body": "Saxon City is buzzing with promising start-ups in the entertainment, fashion, communications, energy, real estate, food and travel industries. Make your fortune by founding, investing in and merging them."
+          }
+        ]
+      },
+      {
+        "id": "place-a-tile",
+        "kicker": "Your turn, step one",
+        "title": "1 · Place a building tile",
+        "blocks": [
+          {
+            "body": "Choose one of your building tiles, and place it on its matching space on the gameboard. When you place a building tile, one of four things happens."
+          },
+          {
+            "heading": "Nothing",
+            "body": "If you place a building tile on a space with no building tiles adjacent to it, you've simply placed a building. Nothing happens."
+          },
+          {
+            "heading": "You'll found a corporation",
+            "body": "If you place a building tile next to any number of unincorporated building tiles, you found a corporation. Immediately choose a headquarters building from the stock market tray and place it on any of the newly incorporated tiles, then take one stock card for that corporation — your founder's bonus.",
+            "callout": {
+              "tone": "warn",
+              "text": "If all stock cards for that corporation have been given out, you receive no founder's bonus. If all seven headquarters buildings are already in play, you may not place a tile that would found a new corporation."
+            }
+          },
+          {
+            "heading": "You'll make a corporation larger",
+            "body": "If you place a building tile next to any incorporated tile, you've added a tile to that corporation, and it grows one tile larger."
+          },
+          {
+            "heading": "You'll merge corporations",
+            "body": "If you place a building tile so that it connects two or more corporations, the corporations merge, and the smaller corporation(s) become part of the larger. A corporation with ten or more building tiles is safe and cannot be absorbed. Two safe corporations cannot merge."
+          }
+        ]
+      },
+      {
+        "id": "mergers",
+        "kicker": "Your turn, step one continued",
+        "title": "Resolving a merger",
+        "blocks": [
+          {
+            "body": "When you merge two corporations, immediately do the following.",
+            "numbered": [
+              "Count the building tiles in each corporation. Do not count the building tile that caused the merger.",
+              "Remove the headquarters building from the smaller corporation and return it to the game tray. Its tiles are now part of the larger corporation. If the corporations are the same size, the mergemaker decides which survives.",
+              "Distribute stockholder bonuses. There are no payouts for stock in the surviving corporation, but the value of its stock may go up because it has grown larger.",
+              "Starting with the mergemaker and moving clockwise, players with stock in the defunct corporation keep it, sell it back to the bank at the info card price, or trade two defunct stocks for one stock in the surviving corporation."
+            ]
+          },
+          {
+            "heading": "Three or more corporations",
+            "body": "The largest corporation survives and the smaller ones become defunct. The mergemaker breaks any ties. The smaller corporations are dealt with one at a time, from largest to smallest, and the mergemaker always goes first when disposing of stock."
+          }
+        ]
+      },
+      {
+        "id": "bonuses",
+        "kicker": "Reading the info card",
+        "title": "Distributing stockholder bonuses",
+        "blocks": [
+          {
+            "body": "The merging building tile does not add to the size of either corporation when bonuses are determined.",
+            "numbered": [
+              "Each player reveals the exact number of stocks they own in the defunct corporation. The most, second-most and third-most are the primary, secondary and tertiary stockholders. Players with no stocks receive no bonus.",
+              "The banker pays out bonuses from the bank according to the stockholder info card: find the corporation's name, look down its corporation size column, and read across the row."
+            ]
+          },
+          {
+            "heading": "A single stockholder",
+            "body": "If only one player owns stock in the defunct corporation, that player receives both the primary and the tertiary bonus."
+          },
+          {
+            "heading": "Ties",
+            "bullets": [
+              "Tie for primary: add the primary and secondary bonuses, divide by two, round up to the nearest hundred. The secondary stockholder receives the tertiary bonus, and the tertiary stockholder receives nothing.",
+              "Tie for secondary: add the secondary and tertiary bonuses, divide by two, round up. The players with the third-most stocks receive nothing.",
+              "Tie for tertiary: the tied players split the tertiary bonus, rounding up."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "buy-stocks",
+        "kicker": "Your turn, step two",
+        "title": "2 · Buy stocks",
+        "blocks": [
+          {
+            "body": "After you place a building tile you may — you don't have to — buy up to three stocks in any active corporation(s). You can buy multiple stocks in the same corporation or spread them across corporations. Stock prices depend on the name and size of the corporation."
+          },
+          {
+            "heading": "Running out of money",
+            "body": "If you run out of money you may still place and draw building tiles each turn, but you may not purchase stock. You must wait until you receive a stockholder bonus or sell stocks in a defunct corporation. You can't sell stocks in an active corporation at any point in the game, and no loans — from players or the bank — are allowed."
+          }
+        ]
+      },
+      {
+        "id": "draw-a-tile",
+        "kicker": "Your turn, step three",
+        "title": "3 · Draw a building tile",
+        "blocks": [
+          {
+            "body": "At the end of your turn, draw a building tile from the facedown pile."
+          },
+          {
+            "body": "You may also check your tiles for any that are unplayable — a tile that would merge a safe corporation and cause it to become defunct. Set unplayable tiles aside faceup, out of play, then draw that many replacements. New unplayable tiles must wait until your next turn to be discarded.",
+            "callout": {
+              "tone": "info",
+              "text": "Building tiles that would form an eighth corporation are not considered unplayable."
+            }
+          }
+        ]
+      },
+      {
+        "id": "end-of-game",
+        "kicker": "Cashing out",
+        "title": "The end of the game",
+        "blocks": [
+          {
+            "body": "The game ends when one player announces that either all active corporations are safe, or that one active corporation is made up of thirty-eight or more building tiles. A player does not have to announce that the game is over if it is to their advantage to keep playing. After announcing, that player may finish their turn.",
+            "numbered": [
+              "Pay out primary, secondary and tertiary stockholder bonuses for all active corporations, the way you would after a merger.",
+              "Players sell all stocks back to the bank at a price determined by the corporation's name and size. Stocks in a corporation that is not on the board are worth nothing.",
+              "Each player adds up their money — the player with the most money wins!"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "infoCard": {
+    "kicker": "Reference",
+    "title": "Stockholder info card",
+    "description": "Stock prices and stockholder bonuses depend on two things only: the corporation's name and how many building tiles it currently has.",
+    "chartTitle": "The full chart",
+    "chartDescription": "Six identical info cards ship in the box — one per player. The highlighted row follows the lookup on the right.",
+    "lookupTitle": "Look up a price",
+    "lookupDescription": "Pick a corporation and its current size.",
+    "sizeLabel": "Corporation size",
+    "tilesUnit": "building tiles",
+    "smallerAria": "Smaller corporation",
+    "largerAria": "Larger corporation",
+    "safeNote": "At {size}+ tiles this corporation is safe and can never become defunct.",
+    "corpLine": "{industry} · tier {tier} · {size} tiles",
+    "rowPrice": "Buy & sell price",
+    "rowPrimary": "Primary bonus",
+    "rowSecondary": "Secondary bonus",
+    "rowTertiary": "Tertiary bonus",
+    "threeStocks": "Three stocks would cost {amount} — the most you may buy in one turn.",
+    "howToReadTitle": "How to read the card",
+    "howToRead": [
+      "Find the name of the corporation on the stockholder info card — every corporation belongs to one of the three price columns.",
+      "Look down that column for the row matching the number of building tiles presently in the corporation.",
+      "Read across the row for the buy & sell price per stock, and the primary, secondary and tertiary bonuses."
+    ],
+    "table": {
+      "corporationSize": "Corporation size",
+      "buySell": "Buy & sell",
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "tertiary": "Tertiary",
+      "perStock": "per stock",
+      "andOver": "& over",
+      "stockholderBonus": "stockholder bonus"
+    }
+  },
+  "twoPlayer": {
+    "kicker": "Variant",
+    "title": "Playing a two-player game",
+    "description": "Follow the rules for the core game, with one change: when mergers occur, the stock market tray competes for stockholder bonuses like a third investor.",
+    "rules": [
+      {
+        "title": "The tray is a stockholder",
+        "body": "When determining stockholder bonuses, consider the stock market tray a stockholder. To determine how much stock the tray holds in the defunct corporation, draw a building tile from the facedown pile. If 9F is drawn, the stock market owns nine stocks. If 2B is drawn, it owns two. It doesn't matter if the total number of stocks exceeds twenty-five."
+      },
+      {
+        "title": "Pay only the players",
+        "body": "Pay out bonuses to the two largest shareholders according to the stockholder info card. Any bonuses that would go to the stock market stay in the stock market bank."
+      },
+      {
+        "title": "Return the tile",
+        "body": "Return the drawn building tile facedown to the pile, and remix the building tiles."
+      },
+      {
+        "title": "The tray plays to the end",
+        "body": "At the end of the game, the stock market competes in the same way for bonuses in active corporations."
+      }
+    ],
+    "example": {
+      "title": "Worked example — {corp} goes defunct at {size} tiles",
+      "description": "Draw a building tile to learn what the tray holds. Tile {tile} was drawn, so the stock market owns nine stocks — even though that pushes the total past twenty-five. Return the tile facedown afterwards and remix the pile.",
+      "drawn": "Drawn from the facedown pile → the tray owns",
+      "trayStocks": "9 stocks",
+      "colShareholder": "Shareholder",
+      "colStock": "{corp} stock",
+      "colRank": "Rank",
+      "colBonus": "Bonus",
+      "tray": "Stock market tray",
+      "note": "Bonuses go to the two largest shareholders only. The tray takes primary here, so its {trayBonus} stays in the stock market bank; Liz collects the secondary bonus of {secondary} and Charlie the tertiary bonus of {tertiary}. Selling {corp} stock back to the bank pays {price} each.",
+      "rowLabel": "The row being read"
+    },
+    "footerNote": "At the end of a two-player game the stock market competes the same way for bonuses in every active corporation.",
+    "footerCta": "See final scoring"
+  },
+  "tips": {
+    "kicker": "Strategy",
+    "title": "Stock market tips",
+    "description": "You don't have to be the majority stockholder in every corporation to win. Invest wisely — no loans are allowed, from players or the bank.",
+    "cta": "Stock prices",
+    "tipLabel": "Tip {index}",
+    "items": [
+      {
+        "title": "Diversify",
+        "body": "Receiving primary, secondary, and tertiary stockholder bonuses is an excellent way to make money."
+      },
+      {
+        "title": "Watch the small corporations",
+        "body": "Keep an eye on the smaller active corporations. Try to have the most or the second-most stocks in these corporations."
+      },
+      {
+        "title": "Mind the edges",
+        "body": "You may not want to buy lots of stock in a corporation positioned on the edge of the gameboard or away from other corporations. Invest in corporations that are more likely to merge so that you may receive a stockholder bonus."
+      },
+      {
+        "title": "Go large late",
+        "body": "Toward the end of the game, own stock in larger corporations — they will most likely survive to the end, and you'll receive stockholder bonuses for the stocks you own in them."
+      },
+      {
+        "title": "Trade up after a takeover",
+        "body": "When a smaller corporation you own stock in is taken over by a larger one, trading the defunct stocks in for stock in the larger corporation can pay off, as it may survive to the end of the game."
+      }
+    ],
+    "growth": {
+      "title": "What a stock is worth as a corporation grows",
+      "description": "Price per stock at three moments in a corporation's life: freshly founded, just safe, and end-game size.",
+      "tiles": "{count} tiles"
+    },
+    "ctaCard": {
+      "title": "Put it into practice",
+      "body": "Open the table and watch for the next merger."
+    }
+  },
+  "notFound": {
+    "title": "This space is empty",
+    "body": "No building tile has been placed here. Head back to the board and try another space."
+  },
+  "corporations": {
+    "weave": {
+      "industry": "Fashion",
+      "tagline": "A new fashion house specializing in textile design."
+    },
+    "etch": {
+      "industry": "Communications",
+      "tagline": "A marketing agency that finds and tells your brand's story."
+    },
+    "spark": {
+      "industry": "Entertainment",
+      "tagline": "An independent film studio that excels at discovering new talent."
+    },
+    "fern": {
+      "industry": "Food",
+      "tagline": "Restaurateurs who will inspire your taste buds with healthy and trendy cuisine."
+    },
+    "nest": {
+      "industry": "Real Estate",
+      "tagline": "A real estate agency for whatever nest you dream of."
+    },
+    "bolt": {
+      "industry": "Energy",
+      "tagline": "An energy company that gives life a kick."
+    },
+    "roam": {
+      "industry": "Travel",
+      "tagline": "A travel group that will give you freedom to roam."
+    },
+    "spares": {
+      "Loom": "Fashion",
+      "Vista": "Travel",
+      "Muse": "Entertainment",
+      "Harvest": "Food"
+    }
+  },
+  "auth": {
+    "loginTitle": "Sign in to your table",
+    "registerTitle": "Create an account",
+    "loginSubtitle": "Sign in to pick up a game in progress.",
+    "registerSubtitle": "One account for all your Acquire tables.",
+    "loginCard": "Sign in with email",
+    "registerCard": "Register a new account",
+    "credentialsOnly": "Email + password authentication. Passwords are hashed with bcrypt.",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Repeat password",
+    "login": "Sign in",
+    "register": "Register",
+    "signOut": "Sign out",
+    "loggedIn": "Signed in.",
+    "registered": "Account created. Enjoy the game!",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "fieldErrors": {
+      "name": "Name needs at least 2 characters.",
+      "email": "Enter a valid email address.",
+      "password": "Password needs at least 8 characters.",
+      "confirmPassword": "Both passwords must match."
+    }
+  },
+  "games": {
+    "kicker": "Your tables",
+    "title": "Games",
+    "description": "Every table you hold a seat at — resume one in progress, or join with a code.",
+    "emptyTitle": "No tables yet",
+    "emptyBody": "Create a table and share its code, or join a friend's table.",
+    "joinTitle": "Join with a code",
+    "joinBody": "Ask the host for the six-character code.",
+    "joinCodeLabel": "Join code",
+    "join": "Join",
+    "joinedToast": "Joined the table.",
+    "openLobby": "Open lobby",
+    "openTable": "Open table",
+    "switchTable": "Switch table",
+    "host": "host",
+    "meta": "Code {code} · {players}/{seats} players · round {round}",
+    "status": {
+      "LOBBY": "Waiting for players",
+      "IN_PROGRESS": "In progress",
+      "COMPLETED": "Completed",
+      "ABANDONED": "Abandoned"
+    },
+    "metaLobby": "Code {code} · {players}/{seats} players · waiting to start",
+    "abandon": "Abandon table",
+    "abandonConfirm": "Abandon this table? The other players cannot continue.",
+    "abandonedToast": "Table abandoned."
+  },
+  "lobby": {
+    "kicker": "Lobby",
+    "description": "Share the join code, wait for the seats to fill, then the host deals the tiles.",
+    "seats": "{filled} of {total} seats filled",
+    "waitingForPlayers": "Waiting for {count} more player(s).",
+    "tableFull": "Every seat is filled — ready to deal.",
+    "emptySeat": "Empty seat",
+    "seatNumber": "Seat {seat}",
+    "you": "You",
+    "start": "Deal & start the game",
+    "startedToast": "Tiles dealt. The game has begun!",
+    "waitingForHost": "Waiting for the host to start the game.",
+    "inviteTitle": "Join code",
+    "inviteBody": "Other players enter this code on the Games page.",
+    "copyCode": "Copy code",
+    "codeCopied": "Code copied.",
+    "codeCopyFailed": "Could not copy the code.",
+    "houseRules": "House rules"
+  },
+  "errors": {
+    "unauthorized": "You need to sign in first.",
+    "forbidden": "You are not allowed to do that.",
+    "notFound": "Not found.",
+    "validation": "Some input was invalid.",
+    "internal": "Something went wrong on the server. Please try again.",
+    "badCredentials": "Wrong email or password.",
+    "emailTaken": "That email is already registered.",
+    "passwordMismatch": "Both passwords must match.",
+    "signInAfterRegister": "Account created, but automatic sign-in failed. Please sign in manually.",
+    "userNotFound": "Account not found.",
+    "gameNotFound": "Table not found.",
+    "gameAlreadyStarted": "The game has already started.",
+    "gameNotRunning": "The game is not running.",
+    "gameCompleted": "The game is already over.",
+    "gameFull": "Every seat is taken.",
+    "needTwoPlayers": "At least two players are needed to start.",
+    "hostOnly": "Only the host can do that.",
+    "notAtThisTable": "You do not hold a seat at this table.",
+    "notYourTurn": "It is not your turn.",
+    "noOpenTurn": "There is no open turn.",
+    "wrongPhase": "That step is not available right now.",
+    "tileNotFound": "That tile does not belong to this table.",
+    "tileNotInHand": "That tile is not on your rack.",
+    "tileNotPlaced": "That tile has not been placed on the board.",
+    "tileIsPlayable": "Tile {tile} is still playable.",
+    "spaceOccupied": "That space is already taken.",
+    "mergesTwoSafeCorps": "That tile would merge two safe corporations — not allowed.",
+    "noHeadquartersLeft": "All seven headquarters buildings are already in play.",
+    "corporationAlreadyActive": "That corporation is already active.",
+    "corporationNotActive": "That corporation has not been founded.",
+    "hqTileNotInGroup": "The headquarters must go on one of the newly incorporated tiles.",
+    "notEnoughStockInTray": "Not enough stock left in the tray ({available} remaining).",
+    "notEnoughMoney": "You do not have enough money.",
+    "tooManyStocks": "Three stocks per turn at most.",
+    "priceUnavailable": "No price available for that corporation.",
+    "joinCodeUnavailable": "Could not mint a join code. Please try again.",
+    "invalidCode": "A join code is six characters.",
+    "invalidTile": "That is not a valid tile.",
+    "pageTitle": "Something went wrong",
+    "pageBody": "We could not load this table. Try again, or head back to your games.",
+    "retry": "Try again",
+    "noPendingMerger": "There is no merger waiting.",
+    "wrongMergerStep": "That merger step is not available right now.",
+    "mergemakerOnly": "Only the mergemaker can do that.",
+    "notAMergingCorporation": "That corporation is not part of this merger.",
+    "noSurvivorChosen": "No surviving corporation has been chosen yet.",
+    "defunctNotFound": "That defunct corporation was not found.",
+    "defunctAlreadyResolved": "That corporation has already been resolved.",
+    "resolveLargestFirst": "Resolve the largest defunct corporation first.",
+    "notYourDisposalTurn": "It is not your turn to dispose of stock.",
+    "disposalMustCoverAllShares": "Split all {shares} of your shares between keep, sell and trade.",
+    "tradeInPairs": "Trades happen in pairs — two defunct shares for one.",
+    "resolveMergerFirst": "Resolve the merger before ending the game.",
+    "cannotEndYet": "The conditions for ending the game are not met.",
+    "noResultYet": "This game has not been scored yet."
+  }
+}

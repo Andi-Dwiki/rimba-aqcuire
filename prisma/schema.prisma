@@ -1,0 +1,534 @@
+// Acquire · Saxon City — database schema
+//
+// Layout:
+//   1. Auth.js models (User / Account / Session / VerificationToken)
+//   2. Reference data seeded once and shared by every game (Corporation,
+//      PriceChartRow) — transcribed from the rulebook.
+//   3. Per-game state (Game, Player, Tile, GameCorporation, StockHolding,
+//      Turn, GameEvent) — the authoritative game state lives here.
+//   4. Merger + end-of-game resolution.
+//
+// Derived values are never stored: corporation size, stock left in the tray,
+// stock prices and unplayable tiles are all computed server-side from these rows.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/**
+ * --------------------------------------------------------------------------
+ */
+/**
+ * 1. Auth
+ */
+/**
+ * --------------------------------------------------------------------------
+ */
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  /// bcrypt hash — never selected into client payloads.
+  passwordHash  String
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts    Account[]
+  sessions    Session[]
+  hostedGames Game[]    @relation("GameHost")
+  seats       Player[]
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+/**
+ * --------------------------------------------------------------------------
+ */
+/**
+ * 2. Reference data
+ */
+/**
+ * --------------------------------------------------------------------------
+ */
+
+/// One of the seven corporations in play, or one of the four spare banners.
+model Corporation {
+  /// Stable slug used by the UI: weave, etch, spark, fern, nest, bolt, roam.
+  id          String  @id
+  name        String  @unique
+  /// 1 = cheapest price column on the info card, 3 = most expensive.
+  tier        Int
+  color       String
+  ink         String
+  stockSupply Int     @default(25)
+  /// Spare banners ship in the box but never take a headquarters building.
+  isSpare     Boolean @default(false)
+  sortOrder   Int
+
+  gameStates     GameCorporation[]
+  holdings       StockHolding[]
+  tiles          Tile[]
+  mergers        Merger[]          @relation("MergerSurvivor")
+  defuncts       MergerDefunct[]
+  endgamePayouts EndgamePayout[]
+
+  @@map("corporations")
+}
+
+/// The stockholder info card: 11 rows × 3 tier columns.
+model PriceChartRow {
+  /// 0 = cheapest row.
+  id             Int  @id
+  pricePerStock  Int
+  primaryBonus   Int
+  secondaryBonus Int
+  tertiaryBonus  Int
+  /// Inclusive size band per tier; null when the tier has no entry ("—").
+  tier1Min       Int?
+  tier1Max       Int?
+  tier2Min       Int?
+  tier2Max       Int?
+  tier3Min       Int?
+  tier3Max       Int?
+
+  @@map("price_chart_rows")
+}
+
+/**
+ * --------------------------------------------------------------------------
+ */
+/**
+ * 3. Game state
+ */
+/**
+ * --------------------------------------------------------------------------
+ */
+
+enum GameStatus {
+  /// Created, waiting for players to join by code.
+  LOBBY
+  /// Tiles dealt, turns running.
+  IN_PROGRESS
+  /// End announced, bonuses paid, scores frozen.
+  COMPLETED
+  ABANDONED
+}
+
+/// Where a turn currently is. MERGER_PENDING blocks the turn until the
+/// mergemaker resolves the merger.
+enum TurnPhase {
+  PLACE_TILE
+  MERGER_PENDING
+  BUY_STOCKS
+  DRAW_TILE
+}
+
+model Game {
+  id       String     @id @default(cuid())
+  /// Six-character code players type to join.
+  joinCode String     @unique
+  name     String
+  status   GameStatus @default(LOBBY)
+  hostId   String
+
+  /// House rule: is money and stock visible to the whole table?
+  openHoldings Boolean @default(true)
+  /// Seats the host wants filled before the game can start (2–6).
+  maxPlayers   Int     @default(4)
+
+  round            Int       @default(0)
+  phase            TurnPhase @default(PLACE_TILE)
+  currentPlayerId  String?   @unique
+  /// Deterministic shuffle seed — lets a game be replayed/debugged.
+  shuffleSeed      String
+  endAnnouncedById String?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  startedAt DateTime?
+  endedAt   DateTime?
+
+  host          User              @relation("GameHost", fields: [hostId], references: [id], onDelete: Cascade)
+  currentPlayer Player?           @relation("CurrentPlayer", fields: [currentPlayerId], references: [id], onDelete: SetNull)
+  players       Player[]          @relation("GamePlayers")
+  tiles         Tile[]
+  corporations  GameCorporation[]
+  holdings      StockHolding[]
+  turns         Turn[]
+  events        GameEvent[]
+  mergers       Merger[]
+  result        GameResult?
+
+  @@index([status])
+  @@index([hostId])
+  @@map("games")
+}
+
+model Player {
+  id       String   @id @default(cuid())
+  gameId   String
+  userId   String
+  /// Display name at this table — defaults to the account name.
+  name     String
+  initials String
+  accent   String
+  /// 0-based seat; play moves to the left (ascending seat order).
+  seat     Int
+  isBanker Boolean  @default(false)
+  money    Int      @default(6000)
+  /// Tile drawn during the first-player draw, kept for the setup screen.
+  drawTile String?
+  joinedAt DateTime @default(now())
+
+  game           Game              @relation("GamePlayers", fields: [gameId], references: [id], onDelete: Cascade)
+  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  currentOf      Game?             @relation("CurrentPlayer")
+  tiles          Tile[]
+  holdings       StockHolding[]
+  turns          Turn[]
+  events         GameEvent[]
+  foundedCorps   GameCorporation[] @relation("CorpFounder")
+  mergersMade    Merger[]          @relation("Mergemaker")
+  payouts        MergerPayout[]
+  disposals      StockDisposal[]
+  endgamePayouts EndgamePayout[]
+  score          PlayerScore?
+
+  @@unique([gameId, seat])
+  @@unique([gameId, userId])
+  @@index([gameId])
+  @@map("players")
+}
+
+enum TileLocation {
+  /// Facedown pile.
+  BAG
+  /// On a player's rack.
+  HAND
+  /// Played on the gameboard.
+  BOARD
+  /// Unplayable, set aside faceup and out of play.
+  SET_ASIDE
+}
+
+model Tile {
+  id       String       @id @default(cuid())
+  gameId   String
+  /// "6F" — column 1–10 then row A–J.
+  label    String
+  col      Int
+  row      String
+  location TileLocation @default(BAG)
+  /// Draw order from the shuffled bag; also the rack ordering.
+  bagOrder Int
+
+  holderId       String?
+  /// Set once the tile is incorporated into a corporation.
+  corporationId  String?
+  isHeadquarters Boolean @default(false)
+  placedOnTurn   Int?
+
+  game        Game             @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  holder      Player?          @relation(fields: [holderId], references: [id], onDelete: SetNull)
+  corporation Corporation?     @relation(fields: [corporationId], references: [id], onDelete: SetNull)
+  hqOf        GameCorporation? @relation("CorpHeadquarters")
+  triggered   Merger[]         @relation("MergerTrigger")
+
+  @@unique([gameId, label])
+  @@index([gameId, location])
+  @@index([holderId])
+  @@map("tiles")
+}
+
+/// Per-game state of one corporation. A row exists for all seven in-play
+/// corporations from the moment the game starts; `isActive` flips when it is
+/// founded, and back off when it becomes defunct.
+model GameCorporation {
+  id            String  @id @default(cuid())
+  gameId        String
+  corporationId String
+  isActive      Boolean @default(false)
+  /// Tile carrying the headquarters building, when active.
+  hqTileId      String? @unique
+  founderId     String?
+  foundedOnTurn Int?
+  defunctOnTurn Int?
+
+  game        Game        @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  corporation Corporation @relation(fields: [corporationId], references: [id], onDelete: Cascade)
+  hqTile      Tile?       @relation("CorpHeadquarters", fields: [hqTileId], references: [id], onDelete: SetNull)
+  founder     Player?     @relation("CorpFounder", fields: [founderId], references: [id], onDelete: SetNull)
+
+  @@unique([gameId, corporationId])
+  @@index([gameId])
+  @@map("game_corporations")
+}
+
+model StockHolding {
+  id            String @id @default(cuid())
+  gameId        String
+  playerId      String
+  corporationId String
+  shares        Int    @default(0)
+
+  game        Game        @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  player      Player      @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  corporation Corporation @relation(fields: [corporationId], references: [id], onDelete: Cascade)
+
+  @@unique([playerId, corporationId])
+  @@index([gameId])
+  @@map("stock_holdings")
+}
+
+model Turn {
+  id              String    @id @default(cuid())
+  gameId          String
+  playerId        String
+  number          Int
+  phase           TurnPhase @default(PLACE_TILE)
+  placedTileLabel String?
+  stocksBought    Int       @default(0)
+  startedAt       DateTime  @default(now())
+  endedAt         DateTime?
+
+  game   Game        @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  player Player      @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  events GameEvent[]
+
+  @@unique([gameId, number])
+  @@index([gameId])
+  @@map("turns")
+}
+
+enum GameEventKind {
+  place
+  found
+  buy
+  merge
+  bonus
+  draw
+  note
+}
+
+/// The activity feed. Text is stored as an i18n message key plus params so the
+/// log reads in whichever language the viewer has selected.
+model GameEvent {
+  id            String        @id @default(cuid())
+  gameId        String
+  turnId        String?
+  playerId      String?
+  kind          GameEventKind
+  /// e.g. "game.log.placedTile"
+  messageKey    String
+  messageParams Json?
+  detailKey     String?
+  detailParams  Json?
+  createdAt     DateTime      @default(now())
+
+  game   Game    @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  turn   Turn?   @relation(fields: [turnId], references: [id], onDelete: SetNull)
+  player Player? @relation(fields: [playerId], references: [id], onDelete: SetNull)
+
+  @@index([gameId, createdAt])
+  @@map("game_events")
+}
+
+/**
+ * --------------------------------------------------------------------------
+ */
+/**
+ * 4. Mergers and final scoring
+ */
+/**
+ * --------------------------------------------------------------------------
+ */
+
+enum MergerStatus {
+  /// Two or more corporations tied for largest — the mergemaker must choose.
+  AWAITING_SURVIVOR
+  /// Survivor known; bonuses not yet paid.
+  AWAITING_PAYOUT
+  /// Bonuses paid; players are keeping/selling/trading defunct stock.
+  AWAITING_DISPOSAL
+  RESOLVED
+}
+
+model Merger {
+  id            String       @id @default(cuid())
+  gameId        String
+  turnNumber    Int
+  mergemakerId  String
+  triggerTileId String
+  survivorId    String?
+  status        MergerStatus @default(AWAITING_PAYOUT)
+  createdAt     DateTime     @default(now())
+  resolvedAt    DateTime?
+
+  game        Game            @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  mergemaker  Player          @relation("Mergemaker", fields: [mergemakerId], references: [id], onDelete: Cascade)
+  triggerTile Tile            @relation("MergerTrigger", fields: [triggerTileId], references: [id], onDelete: Cascade)
+  survivor    Corporation?    @relation("MergerSurvivor", fields: [survivorId], references: [id], onDelete: SetNull)
+  defuncts    MergerDefunct[]
+
+  @@index([gameId, status])
+  @@map("mergers")
+}
+
+/// One defunct corporation inside a merger. Three-way mergers create several,
+/// resolved from largest to smallest via `order`.
+model MergerDefunct {
+  id            String  @id @default(cuid())
+  mergerId      String
+  corporationId String
+  /// Size in tiles, excluding the merging tile.
+  size          Int
+  order         Int
+  resolved      Boolean @default(false)
+
+  merger      Merger          @relation(fields: [mergerId], references: [id], onDelete: Cascade)
+  corporation Corporation     @relation(fields: [corporationId], references: [id], onDelete: Cascade)
+  payouts     MergerPayout[]
+  disposals   StockDisposal[]
+
+  @@unique([mergerId, corporationId])
+  @@map("merger_defuncts")
+}
+
+enum PayoutRank {
+  PRIMARY
+  SECONDARY
+  TERTIARY
+}
+
+model MergerPayout {
+  id        String     @id @default(cuid())
+  defunctId String
+  playerId  String
+  rank      PayoutRank
+  shares    Int
+  amount    Int
+  /// True when the amount came from a split between tied stockholders.
+  tied      Boolean    @default(false)
+
+  defunct MergerDefunct @relation(fields: [defunctId], references: [id], onDelete: Cascade)
+  player  Player        @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([defunctId])
+  @@map("merger_payouts")
+}
+
+model StockDisposal {
+  id        String   @id @default(cuid())
+  defunctId String
+  playerId  String
+  keep      Int      @default(0)
+  sell      Int      @default(0)
+  trade     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  defunct MergerDefunct @relation(fields: [defunctId], references: [id], onDelete: Cascade)
+  player  Player        @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@unique([defunctId, playerId])
+  @@map("stock_disposals")
+}
+
+model GameResult {
+  id                     String   @id @default(cuid())
+  gameId                 String   @unique
+  /// Which rulebook condition ended the game.
+  reason                 String
+  largestCorporationSize Int
+  createdAt              DateTime @default(now())
+
+  game    Game            @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  scores  PlayerScore[]
+  payouts EndgamePayout[]
+
+  @@map("game_results")
+}
+
+model PlayerScore {
+  id         String @id @default(cuid())
+  resultId   String
+  playerId   String @unique
+  cash       Int
+  bonusTotal Int
+  salesTotal Int
+  total      Int
+  rank       Int
+
+  result GameResult @relation(fields: [resultId], references: [id], onDelete: Cascade)
+  player Player     @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([resultId])
+  @@map("player_scores")
+}
+
+/// Stockholder bonus paid for a corporation still active at the final bell.
+model EndgamePayout {
+  id              String     @id @default(cuid())
+  resultId        String
+  corporationId   String
+  playerId        String
+  rank            PayoutRank
+  shares          Int
+  amount          Int
+  tied            Boolean    @default(false)
+  corporationSize Int
+
+  result      GameResult  @relation(fields: [resultId], references: [id], onDelete: Cascade)
+  corporation Corporation @relation(fields: [corporationId], references: [id], onDelete: Cascade)
+  player      Player      @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([resultId])
+  @@map("endgame_payouts")
+}
