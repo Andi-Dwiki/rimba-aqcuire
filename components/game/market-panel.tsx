@@ -37,10 +37,15 @@ export function MarketPanel({
         return (
           <div key={c.id} className="flex items-center gap-3 py-2.5">
             <span
-              className="flex size-9 shrink-0 items-center justify-center rounded-md text-[11px] font-bold"
+              className="flex size-9 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold"
               style={
                 active
-                  ? { backgroundColor: c.color, color: c.ink }
+                  ? {
+                      backgroundColor: c.color,
+                      color: c.ink,
+                      boxShadow:
+                        "inset 0 1px 0 rgb(255 255 255 / 0.35), 0 3px 0 rgb(0 0 0 / 0.35)",
+                    }
                   : undefined
               }
             >
@@ -84,7 +89,7 @@ export function MarketPanel({
             </div>
 
             <div className="shrink-0 text-right">
-              <p className="text-sm font-semibold">
+              <p className="text-sm numeral-pop">
                 {q ? <Money amount={q.price} /> : <span className="text-muted-foreground">—</span>}
               </p>
               <p className="text-xs text-muted-foreground tabular">

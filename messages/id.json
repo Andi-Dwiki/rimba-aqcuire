@@ -66,7 +66,11 @@
       "rules": "Aturan",
       "infoCard": "Kartu info",
       "tips": "Tips",
-      "games": "Daftar permainan"
+      "games": "Daftar permainan",
+      "masterData": "Master data",
+      "masterDataUsers": "Manajemen pengguna",
+      "masterDataRoles": "Manajemen role",
+      "masterDataCorporations": "Manajemen korporasi"
     }
   },
   "footer": {
@@ -324,7 +328,8 @@
         "corp": "{tile} — {corp}",
         "corpSized": "{tile} — {corp} ({count} petak)",
         "hqSuffix": " · kantor pusat"
-      }
+      },
+      "dealing": "Menyiapkan meja…"
     },
     "turn": {
       "title": "Giliran Anda, {name}",
@@ -353,7 +358,8 @@
       "waiting": "Menunggu {name} menyelesaikan gilirannya.",
       "setAsideList": "Disisihkan di luar permainan: {tiles}",
       "mergerToast": "Merger terpicu",
-      "mergerToastBody": "Selesaikan merger sebelum melanjutkan giliran."
+      "mergerToastBody": "Selesaikan merger sebelum melanjutkan giliran.",
+      "drawing": "Menarik petak…"
     },
     "steps": {
       "place": {
@@ -1100,6 +1106,320 @@
     "codeCopied": "Kode disalin.",
     "codeCopyFailed": "Gagal menyalin kode.",
     "houseRules": "Aturan meja"
+  },
+  "masterData": {
+    "title": "Master data",
+    "kicker": "Manajemen master data",
+    "previewEmpty": "Pratinjau data kosong",
+    "fields": {
+      "actions": "Aksi"
+    },
+    "status": {
+      "active": "Aktif",
+      "inactive": "Nonaktif"
+    },
+    "filters": {
+      "clear": "Bersihkan filter ({count})"
+    },
+    "actions": {
+      "edit": "Ubah",
+      "delete": "Hapus",
+      "duplicate": "Duplikat",
+      "detail": "Lihat detail",
+      "saveChanges": "Simpan perubahan"
+    },
+    "table": {
+      "noMatches": "Tidak ada data yang cocok dengan pencarian atau filter Anda.",
+      "showing": "Menampilkan {shown} dari {total} baris",
+      "rowsPerPage": "Baris per halaman",
+      "pageOf": "Halaman {page} dari {total}",
+      "previous": "Halaman sebelumnya",
+      "next": "Halaman berikutnya"
+    },
+    "notFound": {
+      "title": "Data tidak ditemukan",
+      "roleBody": "Role ini sudah tidak ada. Mungkin sudah dihapus, atau tautannya tidak lagi berlaku.",
+      "corporationBody": "Korporasi ini sudah tidak ada. Mungkin sudah dihapus, atau tautannya tidak lagi berlaku.",
+      "backToRoles": "Kembali ke daftar role",
+      "backToCorporations": "Kembali ke daftar korporasi"
+    },
+    "menus": {
+      "home": "Beranda",
+      "games": "Daftar permainan",
+      "newGame": "Permainan baru",
+      "play": "Bermain",
+      "gameTable": "Meja permainan",
+      "merger": "Merger",
+      "end": "Skor akhir",
+      "reference": "Referensi",
+      "rules": "Aturan",
+      "infoCard": "Kartu info",
+      "twoPlayer": "Varian dua pemain",
+      "tips": "Tips",
+      "masterData": "Master data",
+      "masterDataUsers": "Manajemen pengguna",
+      "masterDataRoles": "Manajemen role",
+      "masterDataCorporations": "Manajemen korporasi"
+    },
+    "errors": {
+      "fullNameRequired": "Nama lengkap wajib diisi, minimal 2 karakter.",
+      "fullNameTooLong": "Nama lengkap maksimal 60 karakter.",
+      "emailRequired": "Email wajib diisi.",
+      "emailInvalid": "Format email tidak valid, contoh: nama@perusahaan.co.id.",
+      "usernameRequired": "Username wajib diisi, minimal 3 karakter.",
+      "usernameTooLong": "Username maksimal 24 karakter.",
+      "usernameFormat": "Username hanya boleh berisi huruf kecil, angka, titik, garis bawah, dan strip.",
+      "roleRequired": "Role wajib dipilih.",
+      "passwordTooShort": "Kata sandi minimal 8 karakter.",
+      "passwordTooLong": "Kata sandi maksimal 72 karakter.",
+      "roleNameRequired": "Nama role wajib diisi, minimal 2 karakter.",
+      "roleNameTooLong": "Nama role maksimal 40 karakter.",
+      "descriptionTooLong": "Deskripsi maksimal 200 karakter.",
+      "corpNameRequired": "Nama korporasi wajib diisi, minimal 2 karakter.",
+      "corpNameTooLong": "Nama korporasi maksimal 60 karakter.",
+      "codeRequired": "Kode korporasi wajib diisi, minimal 3 karakter.",
+      "codeTooLong": "Kode korporasi maksimal 10 karakter.",
+      "codeFormat": "Kode hanya boleh berisi huruf kapital, angka, dan strip.",
+      "addressRequired": "Alamat wajib diisi, minimal 5 karakter.",
+      "addressTooLong": "Alamat maksimal 160 karakter.",
+      "cityRequired": "Kota wajib diisi, minimal 2 karakter.",
+      "cityTooLong": "Kota maksimal 40 karakter.",
+      "picNameRequired": "Nama PIC wajib diisi, minimal 2 karakter.",
+      "picNameTooLong": "Nama PIC maksimal 60 karakter.",
+      "picPhoneRequired": "Nomor telepon PIC wajib diisi, minimal 7 digit.",
+      "picPhoneTooLong": "Nomor telepon PIC maksimal 24 karakter.",
+      "picPhoneFormat": "Nomor telepon hanya boleh berisi angka, spasi, +, -, dan tanda kurung.",
+      "picEmailRequired": "Email PIC wajib diisi.",
+      "picEmailInvalid": "Format email PIC tidak valid.",
+      "notesTooLong": "Catatan maksimal 240 karakter."
+    },
+    "users": {
+      "title": "Manajemen pengguna",
+      "description": "Kelola akun yang dapat masuk ke aplikasi: role, korporasi, status aktif, dan reset kata sandi.",
+      "add": "Tambah pengguna",
+      "searchPlaceholder": "Cari nama, email, atau username…",
+      "neverLoggedIn": "Belum pernah masuk",
+      "emptyTitle": "Belum ada pengguna terdaftar",
+      "emptyBody": "Tambahkan pengguna pertama untuk memberi akses masuk ke aplikasi ini.",
+      "fields": {
+        "fullName": "Nama lengkap",
+        "email": "Email",
+        "username": "Username",
+        "role": "Role",
+        "corporation": "Korporasi",
+        "status": "Status",
+        "lastLogin": "Terakhir login"
+      },
+      "filters": {
+        "allRoles": "Semua role",
+        "allStatuses": "Semua status",
+        "allCorporations": "Semua korporasi"
+      },
+      "actions": {
+        "resetPassword": "Reset kata sandi",
+        "deactivate": "Nonaktifkan",
+        "activate": "Aktifkan"
+      },
+      "form": {
+        "addTitle": "Tambah pengguna",
+        "editTitle": "Ubah pengguna",
+        "addDescription": "Buat akun baru dan tentukan bagaimana kata sandi pertamanya dibuat.",
+        "editDescription": "Perbarui data pengguna. Kata sandi hanya dapat diubah lewat aksi reset kata sandi.",
+        "fullNamePlaceholder": "Contoh: Budi Santoso",
+        "usernamePlaceholder": "budi.santoso",
+        "rolePlaceholder": "Pilih role",
+        "noCorporation": "Tidak terkait korporasi",
+        "corporationHint": "Kosongkan jika pengguna ini tidak mewakili korporasi tertentu.",
+        "statusHint": "Pengguna nonaktif tetap tersimpan tetapi tidak dapat masuk.",
+        "passwordTitle": "Kata sandi pertama",
+        "passwordLabel": "Kata sandi",
+        "passwordPlaceholder": "Minimal 8 karakter",
+        "passwordModes": {
+          "generate": {
+            "title": "Buat kata sandi acak",
+            "body": "Sistem membuatkan kata sandi yang ditampilkan sekali untuk Anda kirimkan."
+          },
+          "manual": {
+            "title": "Tentukan kata sandi sekarang",
+            "body": "Anda mengetik sendiri kata sandi awal untuk pengguna ini."
+          },
+          "firstLogin": {
+            "title": "Pengguna membuat sendiri saat login pertama",
+            "body": "Tautan aktivasi dikirim ke email, kata sandi dibuat oleh penggunanya."
+          }
+        },
+        "generate": "Buat kata sandi",
+        "regenerate": "Buat ulang",
+        "copy": "Salin",
+        "generateHint": "Kata sandi hanya ditampilkan sekali. Simpan sebelum menutup dialog ini.",
+        "passwordCopied": "Kata sandi disalin ke papan klip.",
+        "passwordCopyFailed": "Gagal menyalin kata sandi. Salin manual dari kotak di atas.",
+        "submitAdd": "Simpan pengguna",
+        "emailPlaceholder": "nama@perusahaan.co.id"
+      },
+      "confirm": {
+        "deleteTitle": "Hapus pengguna ini?",
+        "deleteBody": "{name} akan dihapus dari daftar pengguna dan kehilangan akses masuk.",
+        "deleteWarning": "Tindakan ini tidak dapat dibatalkan. Jika hanya ingin mencabut akses sementara, gunakan Nonaktifkan.",
+        "deactivateTitle": "Nonaktifkan pengguna ini?",
+        "deactivateBody": "{name} tidak akan bisa masuk, tetapi seluruh datanya tetap tersimpan."
+      },
+      "toast": {
+        "created": "Pengguna {name} ditambahkan.",
+        "createdPassword": "Sampaikan kata sandi awal ke pengguna secara aman.",
+        "createdFirstLogin": "Tautan aktivasi akan dikirim ke email pengguna.",
+        "updated": "Perubahan pada {name} disimpan.",
+        "deleted": "Pengguna {name} dihapus.",
+        "deactivated": "Pengguna {name} dinonaktifkan.",
+        "activated": "Pengguna {name} diaktifkan kembali.",
+        "passwordReset": "Reset kata sandi untuk {name} dikirim.",
+        "passwordResetHint": "Simulasi UI — belum ada email yang benar-benar dikirim."
+      }
+    },
+    "roles": {
+      "title": "Manajemen role",
+      "description": "Atur role beserta menu yang dapat diakses dan tingkat aksinya: lihat, tambah, ubah, hapus.",
+      "add": "Tambah role",
+      "searchPlaceholder": "Cari nama atau deskripsi role…",
+      "system": "Bawaan",
+      "systemLocked": "Role bawaan tidak dapat dihapus",
+      "activeOf": "({count} aktif)",
+      "copyName": "{name} (salinan)",
+      "grantSummary": "{menus} menu · {actions} aksi",
+      "emptyTitle": "Belum ada role",
+      "emptyBody": "Buat role pertama untuk menentukan menu apa saja yang dapat diakses pengguna.",
+      "fields": {
+        "name": "Nama role",
+        "description": "Deskripsi",
+        "userCount": "Jumlah user",
+        "grants": "Hak akses"
+      },
+      "actions": {
+        "view": "Lihat",
+        "create": "Tambah",
+        "edit": "Ubah",
+        "delete": "Hapus"
+      },
+      "actionsShort": {
+        "view": "L",
+        "create": "T",
+        "edit": "U",
+        "delete": "H"
+      },
+      "form": {
+        "addTitle": "Tambah role",
+        "editTitle": "Ubah role",
+        "editHeading": "Ubah role {name}",
+        "description": "Beri nama role, lalu tentukan menu mana yang terlihat dan aksi apa yang diizinkan.",
+        "detailsTitle": "Identitas role",
+        "detailsDescription": "Nama singkat dan penjelasan siapa yang memakai role ini.",
+        "namePlaceholder": "Contoh: Admin Korporasi",
+        "descriptionPlaceholder": "Jelaskan tanggung jawab role ini dalam satu kalimat.",
+        "systemNote": "Ini adalah role bawaan. Hak aksesnya boleh diubah, tetapi rolenya tidak dapat dihapus.",
+        "submitAdd": "Simpan role"
+      },
+      "matrix": {
+        "title": "Visibilitas menu",
+        "description": "Centang menu yang boleh diakses role ini. Mencentang Tambah, Ubah, atau Hapus otomatis mengaktifkan Lihat.",
+        "menu": "Menu",
+        "shortcut": "Pintasan",
+        "summary": "{granted} dari {total} menu diberi akses",
+        "selectAll": "Pilih semua",
+        "clearAll": "Kosongkan",
+        "allRow": "Semua",
+        "clearRow": "Hapus"
+      },
+      "preview": {
+        "title": "Pratinjau menu",
+        "description": "Perkiraan menu yang terlihat oleh role ini.",
+        "emptyTitle": "Tidak ada menu yang terlihat",
+        "emptyBody": "Role ini belum punya akses apa pun. Centang minimal satu menu di matriks."
+      },
+      "usage": {
+        "title": "Pemakaian role",
+        "total": "Total pengguna",
+        "active": "Pengguna aktif"
+      },
+      "confirm": {
+        "deleteTitle": "Hapus role ini?",
+        "deleteBody": "Role {name} akan dihapus dari daftar role.",
+        "inUseWarning": "Role ini masih dipakai oleh {count} pengguna aktif. Mereka akan kehilangan hak akses sampai diberi role pengganti."
+      },
+      "toast": {
+        "created": "Role {name} dibuat.",
+        "updated": "Perubahan pada role {name} disimpan.",
+        "deleted": "Role {name} dihapus.",
+        "duplicated": "Role {name} dibuat dari salinan."
+      }
+    },
+    "corporations": {
+      "title": "Manajemen korporasi",
+      "description": "Kelola data perusahaan beserta narahubung dan pengguna yang terkait dengannya.",
+      "add": "Tambah korporasi",
+      "searchPlaceholder": "Cari nama, kode, alamat, atau PIC…",
+      "emptyTitle": "Belum ada korporasi terdaftar",
+      "emptyBody": "Tambahkan korporasi pertama agar pengguna dapat dikaitkan ke perusahaannya.",
+      "fields": {
+        "name": "Nama korporasi",
+        "code": "Kode",
+        "address": "Alamat",
+        "city": "Kota",
+        "contact": "Kontak PIC",
+        "picName": "Nama PIC",
+        "picPhone": "No. telepon PIC",
+        "picEmail": "Email PIC",
+        "status": "Status",
+        "userCount": "Jumlah user",
+        "logo": "Logo",
+        "notes": "Catatan"
+      },
+      "filters": {
+        "allStatuses": "Semua status"
+      },
+      "form": {
+        "addTitle": "Tambah korporasi",
+        "editTitle": "Ubah korporasi",
+        "description": "Data perusahaan beserta narahubung utamanya. Kolom bertanda * wajib diisi.",
+        "namePlaceholder": "Contoh: Weave Textiles",
+        "codeHint": "3–10 karakter, huruf kapital dan angka. Dipakai sebagai kode unik.",
+        "addressPlaceholder": "Nama jalan, nomor, dan detail gedung",
+        "cityPlaceholder": "Contoh: Jakarta Selatan",
+        "picTitle": "Narahubung (PIC)",
+        "notesPlaceholder": "Catatan internal, opsional.",
+        "statusHint": "Korporasi nonaktif tetap tersimpan tetapi disembunyikan dari pilihan.",
+        "chooseLogo": "Pilih berkas",
+        "removeLogo": "Hapus logo",
+        "logoHint": "Simulasi UI — berkas hanya ditampilkan di browser, belum diunggah ke server. Maks. 512 KB.",
+        "logoAttached": "Logo dilampirkan (pratinjau saja).",
+        "logoTypeError": "Berkas harus berupa gambar.",
+        "logoSizeError": "Ukuran berkas melebihi 512 KB.",
+        "submitAdd": "Simpan korporasi",
+        "picPhonePlaceholder": "+62 812-0000-0000",
+        "picEmailPlaceholder": "pic@perusahaan.co.id"
+      },
+      "detail": {
+        "kicker": "Detail korporasi",
+        "backToList": "Kembali ke daftar",
+        "profile": "Profil korporasi",
+        "registered": "Terdaftar sejak",
+        "noNotes": "Belum ada catatan untuk korporasi ini.",
+        "usersTitle": "Pengguna terkait",
+        "usersDescription": "{count} pengguna terhubung dengan {name}.",
+        "noUsersTitle": "Belum ada pengguna terkait",
+        "noUsersBody": "Kaitkan pengguna ke korporasi ini lewat halaman manajemen pengguna.",
+        "manageUsers": "Buka manajemen pengguna"
+      },
+      "confirm": {
+        "deleteTitle": "Hapus korporasi ini?",
+        "deleteBody": "Korporasi {name} akan dihapus dari daftar.",
+        "inUseWarning": "{count} pengguna masih terkait dengan korporasi ini. Kaitan mereka akan dikosongkan, akunnya tetap ada."
+      },
+      "toast": {
+        "created": "Korporasi {name} ditambahkan.",
+        "updated": "Perubahan pada {name} disimpan.",
+        "deleted": "Korporasi {name} dihapus."
+      }
+    }
   },
   "errors": {
     "unauthorized": "Anda harus masuk terlebih dahulu.",

@@ -2,6 +2,8 @@
 
 import { Building2, CircleSlash, Merge, MoveRight, Sparkles } from "lucide-react";
 
+import { SPRING, motion, useReducedMotion } from "@/components/game-fx/motion";
+import { useFreshTiles } from "@/components/game-fx/use-fresh-tiles";
 import { useT } from "@/components/language-provider";
 import { Badge } from "@/components/ui/badge";
 import { corp } from "@/lib/corporations";
@@ -58,55 +60,80 @@ export function TileRack({
   disabled?: boolean;
 }) {
   const t = useT();
+  const reduced = useReducedMotion();
+
+  // A tile that just arrived in the rack flips in — this is the reveal half of
+  // the draw animation. Display only; the hand itself comes from the server.
+  const arrived = useFreshTiles(tiles.map((tile) => tile.label));
 
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-2" style={{ perspective: "900px" }}>
       {tiles.map((tile) => {
         const hint = hintFor(tile);
         const meta = EFFECT_META[tile.effect];
         const Icon = meta.icon;
         const isPlaced = placedTile === tile.label;
         const isSelected = selected === tile.label;
+        const isNew = arrived.has(tile.label) && !reduced;
+        const inert = disabled || isPlaced || tile.effect === "ILLEGAL";
 
         return (
-          <button
+          <motion.div
             key={tile.label}
-            type="button"
-            disabled={disabled || isPlaced || tile.effect === "ILLEGAL"}
-            onClick={() => onSelect(tile.label)}
-            title={t(hint.key, hint.params)}
-            className={cn(
-              "group relative flex min-w-[4.5rem] flex-1 flex-col items-center gap-1 rounded-lg border bg-card px-2.5 py-3 transition-all sm:flex-none",
-              "hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-md",
-              isSelected &&
-                "-translate-y-0.5 border-primary bg-primary/5 shadow-md ring-1 ring-primary",
-              isPlaced && "opacity-40 hover:translate-y-0 hover:shadow-none",
-              disabled && "pointer-events-none opacity-50",
-            )}
+            className="flex min-w-[5.25rem] flex-1 sm:flex-none"
+            initial={isNew ? { rotateY: -110, scale: 0.7, opacity: 0 } : false}
+            animate={isNew ? { rotateY: 0, scale: 1, opacity: 1 } : undefined}
+            transition={isNew ? { ...SPRING, damping: 18 } : undefined}
+            whileHover={inert || reduced ? undefined : { y: -4, scale: 1.04 }}
+            whileTap={inert || reduced ? undefined : { scale: 0.96 }}
+            style={{ transformStyle: "preserve-3d" }}
           >
-            <span className="font-display text-xl leading-none tabular">
-              {tile.label}
-            </span>
-            <span
+            <button
+              type="button"
+              disabled={inert}
+              onClick={() => onSelect(tile.label)}
+              title={t(hint.key, hint.params)}
               className={cn(
-                "flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide",
-                meta.tone,
+                "arcade-key group relative flex w-full flex-col items-center gap-1.5 border bg-card px-3 py-4 transition-colors",
+                "hover:border-primary/60",
+                isSelected && "border-primary bg-primary/10 ring-2 ring-primary",
+                isPlaced && "opacity-40",
+                disabled && "pointer-events-none opacity-50",
               )}
             >
-              <Icon className="size-3" />
-              {tile.corporationId
-                ? corp(tile.corporationId).name
-                : t(`game.hints.effect.${EFFECT_KEY[tile.effect]}`)}
-            </span>
-            {isPlaced ? (
-              <Badge
-                variant="secondary"
-                className="absolute -right-1 -top-2 h-5 px-1.5 text-[10px]"
+              <span className="font-display text-2xl leading-none tabular numeral-pop">
+                {tile.label}
+              </span>
+              <span
+                className={cn(
+                  "flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide",
+                  meta.tone,
+                )}
               >
-                {t("common.labels.played")}
-              </Badge>
-            ) : null}
-          </button>
+                <Icon className="size-3" />
+                {tile.corporationId
+                  ? corp(tile.corporationId).name
+                  : t(`game.hints.effect.${EFFECT_KEY[tile.effect]}`)}
+              </span>
+              {isPlaced ? (
+                <Badge
+                  variant="secondary"
+                  className="absolute -right-1 -top-2 h-5 px-1.5 text-[10px]"
+                >
+                  {t("common.labels.played")}
+                </Badge>
+              ) : null}
+
+              {/* Sheen on the currently selected tile, so the choice reads as
+                  the "live" one on a busy board. */}
+              {isSelected ? (
+                <span
+                  aria-hidden
+                  className="arcade-sheen arcade-sheen-run pointer-events-none absolute inset-0 rounded-[0.85rem]"
+                />
+              ) : null}
+            </button>
+          </motion.div>
         );
       })}
     </div>

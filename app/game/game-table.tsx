@@ -28,6 +28,9 @@ import {
 import { announceEndGameAction } from "@/app/game/merger-actions";
 import { GameBoard } from "@/components/board/game-board";
 import { CorpChip, Money } from "@/components/corp-chip";
+import { DrawTileOverlay } from "@/components/game-fx/draw-tile-overlay";
+import { burstConfetti } from "@/components/game-fx/motion";
+import { useFreshTiles } from "@/components/game-fx/use-fresh-tiles";
 import { ActivityLog } from "@/components/game/activity-log";
 import { BuyStocksDialog } from "@/components/game/buy-stocks-dialog";
 import { EndGameDialog } from "@/components/game/end-game-dialog";
@@ -64,6 +67,7 @@ import {
   type UnplayableTile,
 } from "@/lib/game-types";
 import { quote } from "@/lib/price-chart";
+import { cn } from "@/lib/utils";
 
 /** Refresh cadence while waiting for the other players to move. */
 const POLL_MS = 5000;
@@ -91,6 +95,18 @@ export function GameTable({
   const [unplayableOpen, setUnplayableOpen] = useState(false);
   const [endOpen, setEndOpen] = useState(false);
   const [inspecting, setInspecting] = useState<string | null>(null);
+  /** Display only: shows the bag-shake overlay while a draw is in flight. */
+  const [drawFx, setDrawFx] = useState(false);
+
+  // Clear the overlay a beat after the draw settles, so the animation always
+  // gets a readable moment without ever delaying the request itself.
+  useEffect(() => {
+    if (!drawFx) return;
+    const timer = setTimeout(() => {
+      if (!pending) setDrawFx(false);
+    }, 700);
+    return () => clearTimeout(timer);
+  }, [drawFx, pending]);
 
   // Poll while it is somebody else's turn so the board stays live.
   useEffect(() => {
@@ -99,14 +115,19 @@ export function GameTable({
     return () => clearInterval(timer);
   }, [me.isMyTurn, router, game.phase]);
 
+  // Display-only: which squares appeared since the last render, so they can
+  // land with a bounce. Read-only diff of server state — see useFreshTiles.
+  const freshTiles = useFreshTiles(state.board.map((tile) => tile.label));
+
   const board = useMemo(() => {
     const tiles: PlacedTile[] = state.board.map((tile) => ({
       id: tile.label,
       owner: (tile.corporationId as CorpId | null) ?? "unincorporated",
       hq: tile.isHeadquarters,
+      fresh: freshTiles.has(tile.label),
     }));
     return toBoard(tiles);
-  }, [state.board]);
+  }, [state.board, freshTiles]);
 
   const sizes = useMemo(
     () => Object.fromEntries(corporations.map((c) => [c.id, c.size])),
@@ -156,7 +177,7 @@ export function GameTable({
   const currentPlayer = players.find((player) => player.id === game.currentPlayerId);
 
   return (
-    <PageShell width="wide">
+    <PageShell width="wide" className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:duration-500">
       <PageHeader
         kicker={t("game.kicker", { round: game.round })}
         title={
@@ -214,7 +235,17 @@ export function GameTable({
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="min-w-0 space-y-4">
-          <Card>
+          <Card className="arcade-panel relative overflow-hidden">
+            {/* Decorative depth behind the board. Pointer-events-none so the
+                clickable area is exactly what it was before. */}
+            <span
+              aria-hidden
+              className="arcade-field pointer-events-none absolute inset-0 -z-10"
+            />
+            <span
+              aria-hidden
+              className="arcade-weave pointer-events-none absolute inset-0 -z-10 opacity-40"
+            />
             <CardHeader className="pb-2">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -239,6 +270,7 @@ export function GameTable({
                 selected={selectedTile}
                 onSpaceClick={placeTile}
                 sizes={sizes}
+                chrome="arcade"
               />
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
@@ -329,6 +361,11 @@ export function GameTable({
 
               <div className="flex flex-wrap gap-2">
                 <Button
+                  size="lg"
+                  className={cn(
+                    "arcade-key h-11 px-5 text-sm font-bold",
+                    me.isMyTurn && step === 2 && !pending && "arcade-sheen arcade-sheen-run",
+                  )}
                   disabled={!me.isMyTurn || step !== 2 || pending}
                   onClick={() => setBuyOpen(true)}
                 >
@@ -336,7 +373,9 @@ export function GameTable({
                   {t("game.turn.buy")}
                 </Button>
                 <Button
+                  size="lg"
                   variant="outline"
+                  className="arcade-key h-11 px-5 text-sm font-bold"
                   disabled={!me.isMyTurn || step !== 2 || pending}
                   onClick={() =>
                     handle(skipBuyingAction(game.id), () =>
@@ -347,21 +386,32 @@ export function GameTable({
                   {t("game.turn.skipBuy")}
                 </Button>
                 <Button
+                  size="lg"
                   variant={step === 3 ? "default" : "outline"}
+                  className={cn(
+                    "arcade-key h-11 px-5 text-sm font-bold",
+                    me.isMyTurn && step === 3 && !pending && "arcade-sheen arcade-sheen-run",
+                  )}
                   disabled={!me.isMyTurn || step !== 3 || pending}
-                  onClick={() =>
+                  onClick={() => {
+                    setDrawFx(true);
                     handle(drawTileAction(game.id), () =>
                       toast.success(t("game.turn.drawToastTitle"), {
                         description: t("game.turn.drawToastBody"),
                       }),
-                    )
-                  }
+                    );
+                  }}
                 >
                   <Layers className="size-4" />
                   {t("game.turn.draw")}
                 </Button>
                 <div className="ml-auto flex gap-2">
-                  <Button variant="outline" onClick={() => setEndOpen(true)}>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="arcade-key h-11 px-5 text-sm font-bold"
+                    onClick={() => setEndOpen(true)}
+                  >
                     <Flag className="size-4" />
                     {t("game.turn.endGame")}
                   </Button>
@@ -422,6 +472,8 @@ export function GameTable({
         </div>
       </div>
 
+      <DrawTileOverlay active={drawFx} />
+
       <FoundCorporationDialog
         open={Boolean(foundContext)}
         onOpenChange={(open) => !open && setFoundContext(null)}
@@ -439,6 +491,9 @@ export function GameTable({
             }),
             () => {
               setFoundContext(null);
+              // Visual flourish only — fired after the same success path that
+              // already showed this toast.
+              burstConfetti({ x: 0.5, y: 0.42 }, [corp(corporationId).color, "#ffffff"]);
               toast.success(
                 t("game.turn.foundedToastTitle", { corp: corp(corporationId).name }),
                 { description: t("game.turn.foundedToastBody") },

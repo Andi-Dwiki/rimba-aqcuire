@@ -1,8 +1,22 @@
 "use client";
 
-import { Banknote, EyeOff, Landmark, TriangleAlert } from "lucide-react";
+import {
+  Banknote,
+  Building2,
+  EyeOff,
+  Landmark,
+  Layers,
+  TriangleAlert,
+} from "lucide-react";
 
 import { CorpSwatch, Money } from "@/components/corp-chip";
+import {
+  SPRING,
+  STAGGER,
+  STAGGER_ITEM,
+  motion,
+  useReducedMotion,
+} from "@/components/game-fx/motion";
 import { useT } from "@/components/language-provider";
 import { Badge } from "@/components/ui/badge";
 import { CORPORATIONS } from "@/lib/corporations";
@@ -21,8 +35,14 @@ export function PlayerPanel({
   onSelect?: (playerId: string) => void;
 }) {
   const t = useT();
+  const reduced = useReducedMotion();
   return (
-    <ul className="space-y-2">
+    <motion.ul
+      className="space-y-2"
+      variants={STAGGER}
+      initial="hidden"
+      animate="visible"
+    >
       {players.map((p) => {
         const isCurrent = p.id === currentPlayerId;
         const visible =
@@ -34,22 +54,48 @@ export function PlayerPanel({
         );
 
         return (
-          <li key={p.id}>
+          <motion.li
+            key={p.id}
+            variants={STAGGER_ITEM}
+            whileHover={reduced ? undefined : { scale: 1.015 }}
+            whileTap={reduced ? undefined : { scale: 0.99 }}
+            transition={SPRING}
+          >
             <button
               type="button"
               onClick={() => onSelect?.(p.id)}
               className={cn(
-                "w-full rounded-lg border bg-card p-3 text-left transition-colors hover:border-primary/50",
-                isCurrent && "border-primary/70 bg-primary/5",
+                "relative w-full overflow-hidden rounded-xl border bg-card p-3 text-left transition-colors hover:border-primary/50",
+                "shadow-[inset_0_1px_0_rgb(255_255_255/0.1),0_2px_0_rgb(0_0_0/0.22)]",
+                isCurrent &&
+                  "border-primary/70 bg-primary/10 shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_3px_0_color-mix(in_oklab,var(--primary)_45%,black),0_8px_20px_-8px_color-mix(in_oklab,var(--primary)_60%,transparent)]",
               )}
             >
-              <div className="flex items-center gap-2.5">
+              {/* Sheen sweeping across whoever is on turn. */}
+              {isCurrent && !reduced ? (
                 <span
-                  className="flex size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white"
-                  style={{ backgroundColor: p.accent }}
+                  aria-hidden
+                  className="arcade-sheen arcade-sheen-run pointer-events-none absolute inset-0 rounded-xl"
+                />
+              ) : null}
+              <div className="flex items-center gap-2.5">
+                <motion.span
+                  className="flex size-9 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white ring-2 ring-white/25"
+                  style={{
+                    backgroundColor: p.accent,
+                    boxShadow: "0 3px 0 rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.4)",
+                  }}
+                  animate={
+                    isCurrent && !reduced ? { scale: [1, 1.08, 1] } : undefined
+                  }
+                  transition={
+                    isCurrent && !reduced
+                      ? { duration: 2, repeat: Infinity, ease: "easeInOut" }
+                      : undefined
+                  }
                 >
                   {p.initials}
-                </span>
+                </motion.span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <p className="truncate text-sm font-semibold">{p.name}</p>
@@ -74,7 +120,7 @@ export function PlayerPanel({
                   {visible ? (
                     <p
                       className={cn(
-                        "text-sm font-semibold",
+                        "text-base numeral-pop",
                         broke && "text-destructive",
                       )}
                     >
@@ -93,7 +139,7 @@ export function PlayerPanel({
                   {CORPORATIONS.filter((c) => (p.stocks?.[c.id] ?? 0) > 0).map((c) => (
                     <span
                       key={c.id}
-                      className="inline-flex items-center gap-1 rounded border border-border/70 bg-background px-1.5 py-0.5 text-[11px] font-semibold"
+                      className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-background px-2 py-0.5 text-[11px] font-semibold shadow-[0_1px_0_rgb(0_0_0/0.25)]"
                     >
                       <CorpSwatch id={c.id} className="size-2" />
                       {p.stocks?.[c.id]}
@@ -114,10 +160,10 @@ export function PlayerPanel({
                 </p>
               ) : null}
             </button>
-          </li>
+          </motion.li>
         );
       })}
-    </ul>
+    </motion.ul>
   );
 }
 
@@ -130,15 +176,17 @@ export function BankStrip({
 }) {
   const t = useT();
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
-      <span className="inline-flex items-center gap-1.5">
+    <div className="flex flex-wrap items-center gap-1.5 text-xs">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-muted/60 px-2.5 py-1 text-muted-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_1px_0_rgb(0_0_0/0.25)]">
         <Banknote className="size-3.5" />
         {t("game.bank.paysBonuses")}
       </span>
-      <span className="tabular">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-muted/60 px-2.5 py-1 tabular text-muted-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_1px_0_rgb(0_0_0/0.25)]">
+        <Layers className="size-3.5" />
         {t("game.bank.tilesFacedown", { count: tilesInBag })}
       </span>
-      <span className="tabular">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-muted/60 px-2.5 py-1 tabular text-muted-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_1px_0_rgb(0_0_0/0.25)]">
+        <Building2 className="size-3.5" />
         {t("game.bank.hqAvailable", { count: hqAvailable })}
       </span>
     </div>

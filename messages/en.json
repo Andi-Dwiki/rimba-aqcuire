@@ -66,7 +66,11 @@
       "rules": "Rules",
       "infoCard": "Info card",
       "tips": "Tips",
-      "games": "Games"
+      "games": "Games",
+      "masterData": "Master data",
+      "masterDataUsers": "User management",
+      "masterDataRoles": "Role management",
+      "masterDataCorporations": "Corporation management"
     }
   },
   "footer": {
@@ -324,7 +328,8 @@
         "corp": "{tile} — {corp}",
         "corpSized": "{tile} — {corp} ({count} tiles)",
         "hqSuffix": " · headquarters"
-      }
+      },
+      "dealing": "Dealing the table…"
     },
     "turn": {
       "title": "Your turn, {name}",
@@ -353,7 +358,8 @@
       "waiting": "Waiting for {name} to finish their turn.",
       "setAsideList": "Set aside, out of play: {tiles}",
       "mergerToast": "Merger triggered",
-      "mergerToastBody": "Resolve the merger before continuing your turn."
+      "mergerToastBody": "Resolve the merger before continuing your turn.",
+      "drawing": "Drawing a tile…"
     },
     "steps": {
       "place": {
@@ -1100,6 +1106,320 @@
     "codeCopied": "Code copied.",
     "codeCopyFailed": "Could not copy the code.",
     "houseRules": "House rules"
+  },
+  "masterData": {
+    "title": "Master data",
+    "kicker": "Master data management",
+    "previewEmpty": "Preview empty state",
+    "fields": {
+      "actions": "Actions"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "filters": {
+      "clear": "Clear filters ({count})"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "duplicate": "Duplicate",
+      "detail": "View detail",
+      "saveChanges": "Save changes"
+    },
+    "table": {
+      "noMatches": "No records match your search or filters.",
+      "showing": "Showing {shown} of {total} rows",
+      "rowsPerPage": "Rows per page",
+      "pageOf": "Page {page} of {total}",
+      "previous": "Previous page",
+      "next": "Next page"
+    },
+    "notFound": {
+      "title": "Record not found",
+      "roleBody": "This role no longer exists. It may have been deleted, or the link is stale.",
+      "corporationBody": "This corporation no longer exists. It may have been deleted, or the link is stale.",
+      "backToRoles": "Back to roles",
+      "backToCorporations": "Back to corporations"
+    },
+    "menus": {
+      "home": "Home",
+      "games": "Games",
+      "newGame": "New game",
+      "play": "Play",
+      "gameTable": "Game table",
+      "merger": "Merger",
+      "end": "Final scoring",
+      "reference": "Reference",
+      "rules": "Rules",
+      "infoCard": "Info card",
+      "twoPlayer": "Two-player variant",
+      "tips": "Tips",
+      "masterData": "Master data",
+      "masterDataUsers": "User management",
+      "masterDataRoles": "Role management",
+      "masterDataCorporations": "Corporation management"
+    },
+    "errors": {
+      "fullNameRequired": "Full name is required, at least 2 characters.",
+      "fullNameTooLong": "Full name must be 60 characters or fewer.",
+      "emailRequired": "Email is required.",
+      "emailInvalid": "Enter a valid email address, e.g. name@company.com.",
+      "usernameRequired": "Username is required, at least 3 characters.",
+      "usernameTooLong": "Username must be 24 characters or fewer.",
+      "usernameFormat": "Username may only contain lower-case letters, numbers, dots, underscores and hyphens.",
+      "roleRequired": "Please choose a role.",
+      "passwordTooShort": "Password must be at least 8 characters.",
+      "passwordTooLong": "Password must be 72 characters or fewer.",
+      "roleNameRequired": "Role name is required, at least 2 characters.",
+      "roleNameTooLong": "Role name must be 40 characters or fewer.",
+      "descriptionTooLong": "Description must be 200 characters or fewer.",
+      "corpNameRequired": "Corporation name is required, at least 2 characters.",
+      "corpNameTooLong": "Corporation name must be 60 characters or fewer.",
+      "codeRequired": "Corporation code is required, at least 3 characters.",
+      "codeTooLong": "Corporation code must be 10 characters or fewer.",
+      "codeFormat": "The code may only contain capital letters, numbers and hyphens.",
+      "addressRequired": "Address is required, at least 5 characters.",
+      "addressTooLong": "Address must be 160 characters or fewer.",
+      "cityRequired": "City is required, at least 2 characters.",
+      "cityTooLong": "City must be 40 characters or fewer.",
+      "picNameRequired": "Contact name is required, at least 2 characters.",
+      "picNameTooLong": "Contact name must be 60 characters or fewer.",
+      "picPhoneRequired": "Contact phone is required, at least 7 digits.",
+      "picPhoneTooLong": "Contact phone must be 24 characters or fewer.",
+      "picPhoneFormat": "Phone may only contain digits, spaces, +, - and brackets.",
+      "picEmailRequired": "Contact email is required.",
+      "picEmailInvalid": "Enter a valid contact email address.",
+      "notesTooLong": "Notes must be 240 characters or fewer."
+    },
+    "users": {
+      "title": "User management",
+      "description": "Manage the accounts that can sign in: role, corporation, active status and password resets.",
+      "add": "Add user",
+      "searchPlaceholder": "Search name, email or username…",
+      "neverLoggedIn": "Never signed in",
+      "emptyTitle": "No users yet",
+      "emptyBody": "Add the first user to give somebody access to this application.",
+      "fields": {
+        "fullName": "Full name",
+        "email": "Email",
+        "username": "Username",
+        "role": "Role",
+        "corporation": "Corporation",
+        "status": "Status",
+        "lastLogin": "Last login"
+      },
+      "filters": {
+        "allRoles": "All roles",
+        "allStatuses": "All statuses",
+        "allCorporations": "All corporations"
+      },
+      "actions": {
+        "resetPassword": "Reset password",
+        "deactivate": "Deactivate",
+        "activate": "Activate"
+      },
+      "form": {
+        "addTitle": "Add user",
+        "editTitle": "Edit user",
+        "addDescription": "Create an account and choose how its first password is set.",
+        "editDescription": "Update this user's details. Passwords can only be changed through the reset action.",
+        "fullNamePlaceholder": "e.g. Budi Santoso",
+        "usernamePlaceholder": "budi.santoso",
+        "rolePlaceholder": "Choose a role",
+        "noCorporation": "Not tied to a corporation",
+        "corporationHint": "Leave empty if this user does not represent one corporation.",
+        "statusHint": "Inactive users are kept on file but cannot sign in.",
+        "passwordTitle": "First password",
+        "passwordLabel": "Password",
+        "passwordPlaceholder": "At least 8 characters",
+        "passwordModes": {
+          "generate": {
+            "title": "Generate a random password",
+            "body": "The system creates one and shows it once so you can pass it on."
+          },
+          "manual": {
+            "title": "Set the password now",
+            "body": "You type the starting password for this user yourself."
+          },
+          "firstLogin": {
+            "title": "User sets it on first sign-in",
+            "body": "An activation link goes out by email and the user chooses their own."
+          }
+        },
+        "generate": "Generate password",
+        "regenerate": "Generate again",
+        "copy": "Copy",
+        "generateHint": "The password is shown once. Save it before closing this dialog.",
+        "passwordCopied": "Password copied to the clipboard.",
+        "passwordCopyFailed": "Could not copy. Copy it manually from the box above.",
+        "submitAdd": "Save user",
+        "emailPlaceholder": "name@company.com"
+      },
+      "confirm": {
+        "deleteTitle": "Delete this user?",
+        "deleteBody": "{name} will be removed from the user list and lose all access.",
+        "deleteWarning": "This cannot be undone. To revoke access temporarily, use Deactivate instead.",
+        "deactivateTitle": "Deactivate this user?",
+        "deactivateBody": "{name} will not be able to sign in, but all their data is kept."
+      },
+      "toast": {
+        "created": "User {name} added.",
+        "createdPassword": "Share the starting password with them securely.",
+        "createdFirstLogin": "An activation link will be sent to their email.",
+        "updated": "Changes to {name} saved.",
+        "deleted": "User {name} deleted.",
+        "deactivated": "User {name} deactivated.",
+        "activated": "User {name} reactivated.",
+        "passwordReset": "Password reset sent for {name}.",
+        "passwordResetHint": "UI simulation — no email has actually been sent."
+      }
+    },
+    "roles": {
+      "title": "Role management",
+      "description": "Define roles along with the menus they can reach and what they may do: view, create, edit, delete.",
+      "add": "Add role",
+      "searchPlaceholder": "Search role name or description…",
+      "system": "Built-in",
+      "systemLocked": "Built-in roles cannot be deleted",
+      "activeOf": "({count} active)",
+      "copyName": "{name} (copy)",
+      "grantSummary": "{menus} menus · {actions} actions",
+      "emptyTitle": "No roles yet",
+      "emptyBody": "Create the first role to decide which menus your users can reach.",
+      "fields": {
+        "name": "Role name",
+        "description": "Description",
+        "userCount": "Users",
+        "grants": "Permissions"
+      },
+      "actions": {
+        "view": "View",
+        "create": "Create",
+        "edit": "Edit",
+        "delete": "Delete"
+      },
+      "actionsShort": {
+        "view": "V",
+        "create": "C",
+        "edit": "E",
+        "delete": "D"
+      },
+      "form": {
+        "addTitle": "Add role",
+        "editTitle": "Edit role",
+        "editHeading": "Edit role {name}",
+        "description": "Name the role, then choose which menus are visible and what actions are allowed.",
+        "detailsTitle": "Role identity",
+        "detailsDescription": "A short name and a note on who this role is for.",
+        "namePlaceholder": "e.g. Corporation Admin",
+        "descriptionPlaceholder": "Describe what this role is responsible for, in one line.",
+        "systemNote": "This is a built-in role. Its permissions can be changed, but the role itself cannot be deleted.",
+        "submitAdd": "Save role"
+      },
+      "matrix": {
+        "title": "Menu visibility",
+        "description": "Tick the menus this role may open. Ticking Create, Edit or Delete turns on View automatically.",
+        "menu": "Menu",
+        "shortcut": "Shortcut",
+        "summary": "{granted} of {total} menus granted",
+        "selectAll": "Select all",
+        "clearAll": "Clear all",
+        "allRow": "All",
+        "clearRow": "None"
+      },
+      "preview": {
+        "title": "Menu preview",
+        "description": "Roughly what this role would see in the navigation.",
+        "emptyTitle": "Nothing is visible",
+        "emptyBody": "This role has no access at all. Tick at least one menu in the matrix."
+      },
+      "usage": {
+        "title": "Role usage",
+        "total": "Total users",
+        "active": "Active users"
+      },
+      "confirm": {
+        "deleteTitle": "Delete this role?",
+        "deleteBody": "Role {name} will be removed from the list.",
+        "inUseWarning": "This role is still assigned to {count} active users. They will lose their permissions until you give them another role."
+      },
+      "toast": {
+        "created": "Role {name} created.",
+        "updated": "Changes to role {name} saved.",
+        "deleted": "Role {name} deleted.",
+        "duplicated": "Role {name} created from a copy."
+      }
+    },
+    "corporations": {
+      "title": "Corporation management",
+      "description": "Manage company records along with their contact person and the users attached to them.",
+      "add": "Add corporation",
+      "searchPlaceholder": "Search name, code, address or contact…",
+      "emptyTitle": "No corporations yet",
+      "emptyBody": "Add the first corporation so users can be linked to their company.",
+      "fields": {
+        "name": "Corporation name",
+        "code": "Code",
+        "address": "Address",
+        "city": "City",
+        "contact": "Contact",
+        "picName": "Contact name",
+        "picPhone": "Contact phone",
+        "picEmail": "Contact email",
+        "status": "Status",
+        "userCount": "Users",
+        "logo": "Logo",
+        "notes": "Notes"
+      },
+      "filters": {
+        "allStatuses": "All statuses"
+      },
+      "form": {
+        "addTitle": "Add corporation",
+        "editTitle": "Edit corporation",
+        "description": "Company details and its main contact person. Fields marked * are required.",
+        "namePlaceholder": "e.g. Weave Textiles",
+        "codeHint": "3–10 characters, capitals and digits. Used as the unique code.",
+        "addressPlaceholder": "Street, number and building details",
+        "cityPlaceholder": "e.g. South Jakarta",
+        "picTitle": "Contact person",
+        "notesPlaceholder": "Internal notes, optional.",
+        "statusHint": "Inactive corporations are kept but hidden from the pickers.",
+        "chooseLogo": "Choose file",
+        "removeLogo": "Remove logo",
+        "logoHint": "UI simulation — the file stays in your browser and is not uploaded. Max 512 KB.",
+        "logoAttached": "Logo attached (preview only).",
+        "logoTypeError": "The file must be an image.",
+        "logoSizeError": "The file is larger than 512 KB.",
+        "submitAdd": "Save corporation",
+        "picPhonePlaceholder": "+62 812-0000-0000",
+        "picEmailPlaceholder": "contact@company.com"
+      },
+      "detail": {
+        "kicker": "Corporation detail",
+        "backToList": "Back to list",
+        "profile": "Company profile",
+        "registered": "Registered since",
+        "noNotes": "No notes recorded for this corporation.",
+        "usersTitle": "Related users",
+        "usersDescription": "{count} users are linked to {name}.",
+        "noUsersTitle": "No related users",
+        "noUsersBody": "Link users to this corporation from the user management page.",
+        "manageUsers": "Open user management"
+      },
+      "confirm": {
+        "deleteTitle": "Delete this corporation?",
+        "deleteBody": "Corporation {name} will be removed from the list.",
+        "inUseWarning": "{count} users are still linked to this corporation. Their link will be cleared; the accounts themselves stay."
+      },
+      "toast": {
+        "created": "Corporation {name} added.",
+        "updated": "Changes to {name} saved.",
+        "deleted": "Corporation {name} deleted."
+      }
+    }
   },
   "errors": {
     "unauthorized": "You need to sign in first.",

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LogIn, LogOut, Menu, Play } from "lucide-react";
+import { ChevronDown, LogIn, LogOut, Menu, Play } from "lucide-react";
 import { useState } from "react";
 
 import { signOutAction } from "@/app/(auth)/actions";
@@ -10,7 +10,19 @@ import { BrandMark } from "@/components/brand-mark";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useT } from "@/components/language-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   Sheet,
   SheetContent,
@@ -31,6 +43,16 @@ const NAV = [
   { href: "/tips", key: "tips" },
 ];
 
+/** Parent menu with its own sub-menu, rendered after the flat NAV entries. */
+const MASTER_DATA = {
+  key: "masterData",
+  items: [
+    { href: "/master-data/users", key: "masterDataUsers" },
+    { href: "/master-data/roles", key: "masterDataRoles" },
+    { href: "/master-data/corporations", key: "masterDataCorporations" },
+  ],
+};
+
 export function SiteHeader({
   user,
 }: {
@@ -42,6 +64,7 @@ export function SiteHeader({
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href;
+  const masterDataActive = pathname.startsWith("/master-data");
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
@@ -56,19 +79,53 @@ export function SiteHeader({
           </span>
         </Link>
 
-        <nav className="ml-6 hidden items-center gap-1 lg:flex">
+        {/*
+          Nine top-level entries no longer fit at lg, so below xl the sheet
+          takes over. The items are also pinned to one line: Indonesian labels
+          are longer than the English ones and would otherwise wrap inside
+          their own box and push the nav to double height.
+        */}
+        <nav className="ml-6 hidden items-center gap-0.5 xl:flex">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={cn(
-                "rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
+                "shrink-0 whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
                 isActive(item.href) && "bg-secondary text-foreground",
               )}
             >
               {t(`nav.items.${item.key}`)}
             </Link>
           ))}
+
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <button
+                  type="button"
+                  className={cn(
+                    "flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
+                    masterDataActive && "bg-secondary text-foreground",
+                  )}
+                />
+              }
+            >
+              {t("nav.items.masterData")}
+              <ChevronDown className="size-3.5" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              {MASTER_DATA.items.map((item) => (
+                <DropdownMenuItem
+                  key={item.href}
+                  render={<Link href={item.href} />}
+                  className={cn(pathname.startsWith(item.href) && "bg-secondary")}
+                >
+                  {t(`nav.items.${item.key}`)}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </nav>
 
         <div className="ml-auto flex items-center gap-1.5">
@@ -83,7 +140,7 @@ export function SiteHeader({
                 <Play className="size-3.5" />
                 {t("common.actions.resumeTable")}
               </Button>
-              <span className="hidden max-w-[10rem] truncate text-xs font-medium text-muted-foreground lg:inline">
+              <span className="hidden max-w-[10rem] truncate text-xs font-medium text-muted-foreground xl:inline">
                 {user.name ?? user.email}
               </span>
               <form action={signOutAction} className="hidden sm:block">
@@ -118,7 +175,7 @@ export function SiteHeader({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="lg:hidden"
+                  className="xl:hidden"
                   aria-label={t("common.menu.open")}
                 />
               }
@@ -143,6 +200,37 @@ export function SiteHeader({
                     {t(`nav.items.${item.key}`)}
                   </Link>
                 ))}
+
+                <Accordion
+                  defaultValue={masterDataActive ? ["master-data"] : []}
+                  className="border-none"
+                >
+                  <AccordionItem value="master-data" className="border-none">
+                    <AccordionTrigger className="rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground hover:no-underline">
+                      {t("nav.items.masterData")}
+                    </AccordionTrigger>
+                    {/* AccordionContent underlines nested links for prose;
+                        these are nav rows, so opt out at the same specificity. */}
+                    <AccordionContent className="pb-0 [&_a]:no-underline">
+                      <div className="flex flex-col gap-1 pl-3">
+                        {MASTER_DATA.items.map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setOpen(false)}
+                            className={cn(
+                              "rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground",
+                              pathname.startsWith(item.href) &&
+                                "bg-secondary text-foreground",
+                            )}
+                          >
+                            {t(`nav.items.${item.key}`)}
+                          </Link>
+                        ))}
+                      </div>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
               </nav>
               <div className="mt-4 border-t px-4 pt-4">
                 {user ? (

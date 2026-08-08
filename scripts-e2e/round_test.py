@@ -1,4 +1,8 @@
-"""Walk four consecutive turns and assert the round only ticks after every seat plays."""
+"""Walk five consecutive turns and assert the round only ticks after every seat plays.
+
+The walk joins the table mid-game, so it can start on any seat. Assertions are
+written against where the round boundary actually falls, not against seat 0.
+"""
 import json
 import urllib.error
 import urllib.parse
@@ -80,11 +84,23 @@ for step in range(5):
 
 print("  round per turn:", rounds)
 seq = [r for r, _ in rounds]
-check("round is constant across four consecutive turns", len(set(seq[:4])) == 1, str(seq[:4]))
-if len(seq) >= 5:
-    check("round ticks by exactly 1 after every seat has played",
-          seq[4] == seq[0] + 1, str(seq))
 order = [h for _, h in rounds]
+
+# The walk starts wherever the game already is, not necessarily at seat 0, so
+# the round boundary can fall anywhere in the window. The rule is the same
+# either way: the counter ticks by one exactly when play wraps back to seat 0
+# and stays put on every other turn.
+steps = [
+    (order[i], seq[i] - seq[i - 1], 1 if order[i] == NAMES[0] else 0)
+    for i in range(1, len(seq))
+]
+wrong = [f"{who}: +{got} want +{want}" for who, got, want in steps if got != want]
+check("round ticks by one only when play wraps to the first seat", not wrong,
+      "; ".join(wrong) or str(seq))
+crossed = any(w for _, _, w in steps)
+check("the window did cross a round boundary", crossed,
+      "" if crossed else f"seats {order} never reached {NAMES[0]}")
+
 start = NAMES.index(order[0])
 expected = [NAMES[(start + i) % len(NAMES)] for i in range(len(order))]
 check("play rotates through the seats to the left", order == expected, str(order))
